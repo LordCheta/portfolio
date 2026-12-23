@@ -1,8 +1,8 @@
 <script lang="ts">
-	import '@fontsource-variable/overpass/wght.css';
 	import '@fontsource-variable/overpass-mono/wght.css';
 	import '../app.css';
 	import { page } from '$app/state';
+	import Icon from '$lib/Icon.svelte';
 	import Field from '$lib/Field.svelte';
 	import { site } from '$lib/site';
 
@@ -17,7 +17,7 @@
 
 <Field />
 <a class="skip" href="#main">Skip to content</a>
-<header class={{ home }}>
+<header>
 	<a class="name" href="/" aria-label="Home">
 		<svg viewBox="0 0 32 32" aria-hidden="true">
 			<path d="M9 5v19M23 5v19M0 15Q6 13 9 6q7 15 14 0 3 7 9 9M0 24h32" />
@@ -38,9 +38,9 @@
 		<h2>Say hello</h2>
 		<p>I’m open to remote and hybrid roles.</p>
 		<p class="row contact">
-			<a href="mailto:{site.email}">{site.email}</a>
-			<a href={site.github}>GitHub</a>
-			<a href={site.linkedin}>LinkedIn</a>
+			<a href="mailto:{site.email}"><Icon name="mail" /> {site.email}</a>
+			<a href={site.github}><Icon name="github" /> GitHub</a>
+			<a href={site.linkedin}><Icon name="linkedin" /> LinkedIn</a>
 		</p>
 	</div>
 </footer>
@@ -66,11 +66,6 @@
 		gap: 0 24px;
 		padding: 10px max(5vw, 16px);
 		font-weight: 600;
-	}
-	header.home {
-		/* overlap the hero, so no hairline shows between them */
-		margin-bottom: -1px;
-		background: var(--orange);
 	}
 	header a {
 		text-decoration: none;
@@ -98,7 +93,7 @@
 		stroke-width: 2.8;
 	}
 	footer {
-		background: var(--ink);
+		background: var(--sage-900);
 		color: var(--white);
 	}
 	footer .contact {

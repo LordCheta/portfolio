@@ -1,7 +1,15 @@
 <script lang="ts">
+	import Icon, { type IconName } from '$lib/Icon.svelte';
 	// Visitors pick what they need; the answer is something I've done.
-	const needs = [
+	const needs: {
+		icon: IconName;
+		need: string;
+		answer: string;
+		slug: string | null;
+		game: string;
+	}[] = [
 		{
+			icon: 'trust',
 			need: 'Work when nobody trusts each other',
 			answer:
 				'I was one of the engineers who built the Union Bridge client, in Rust. It helps move bitcoin between two blockchains, and it’s designed to stay safe if just one operator is honest.',
@@ -9,6 +17,7 @@
 			game: 'Rob the bridge'
 		},
 		{
+			icon: 'uptime',
 			need: 'Stay up',
 			answer:
 				'I split Youverify’s identity checks into separate gRPC services. Response times fell by more than half, and the system supported 99.9% uptime.',
@@ -16,6 +25,7 @@
 			game: 'Hold 99.9%'
 		},
 		{
+			icon: 'money',
 			need: 'Handle real money',
 			answer:
 				'I led the backend of Obiex, a crypto trading platform. It processed over $500K in its first month of private beta.',
@@ -23,6 +33,7 @@
 			game: 'Be the exchange'
 		},
 		{
+			icon: 'fake',
 			need: 'Catch a fake',
 			answer:
 				'I led Youverify’s Core API, which handled more than 10,000 identity and address checks every month.',
@@ -30,6 +41,7 @@
 			game: 'Spot the mismatch'
 		},
 		{
+			icon: 'rules',
 			need: 'Survive changing rules',
 			answer:
 				'I designed a cross-border payments MVP whose message layer stayed the same while the compliance rules around it kept moving.',
@@ -37,6 +49,7 @@
 			game: 'Send it home'
 		},
 		{
+			icon: 'people',
 			need: 'Outlast the person who built it',
 			answer:
 				'I started an intern-to-hire programme at Youverify. 80% of the trainees became full-time hires, and it kept running after I left.',
@@ -53,7 +66,9 @@
 		<h2>What do you need your system to do?</h2>
 		<div class="list" role="group" aria-label="Pick a need">
 			{#each needs as n, i (n.need)}
-				<button aria-pressed={picked === i} onclick={() => (picked = i)}>{n.need}</button>
+				<button aria-pressed={picked === i} onclick={() => (picked = i)}
+					><Icon name={n.icon} /> {n.need}</button
+				>
 			{/each}
 		</div>
 	</div>
@@ -61,8 +76,11 @@
 		{#key picked}
 			<div class="in">
 				<p>{now.answer}</p>
-				{#if now.slug}<a class="btn" href="/play/{now.slug}">Play “{now.game}”</a>
-				{:else}<a class="btn" href="/work#teaching">More about that</a>{/if}
+				{#if now.slug}<a class="btn alt" href="/play/{now.slug}"
+						><Icon name="play" /> Play “{now.game}”</a
+					>
+				{:else}<a class="btn alt" href="/work#teaching">More about that <Icon name="next" /></a
+					>{/if}
 			</div>
 		{/key}
 	</div>
@@ -79,6 +97,8 @@
 		justify-items: start;
 	}
 	.list button {
+		display: flex;
+		gap: 10px;
 		border: 0;
 		background: none;
 		text-align: left;
@@ -93,12 +113,13 @@
 		text-underline-offset: 0.2em;
 	}
 	.list button[aria-pressed='true'] {
-		background: var(--ink);
+		background: var(--sage-800);
 		color: var(--white);
 		text-decoration: none;
 	}
 	.answer {
-		background: var(--orange);
+		background: var(--sage-600);
+		color: var(--white);
 		border-radius: 12px;
 		padding: clamp(24px, 3.4vw, 44px);
 		display: grid;

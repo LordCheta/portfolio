@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Icon from '$lib/Icon.svelte';
 	import { signRequests, type Tx } from './logic';
 	let seed = $state(1);
 	let at = $state(0);
@@ -52,7 +53,7 @@
 				? 'Your coins are safe with you.'
 				: 'One wrong signature can empty a wallet.'}
 		</p>
-		<button class="btn" onclick={again}>Play again</button>
+		<button class="btn" onclick={again}><Icon name="again" /> Play again</button>
 	</div>
 {:else}
 	<p><b>Request {at + 1} of {list.length}.</b> Sign it only if the device agrees with the page.</p>
@@ -76,8 +77,8 @@
 				>{at === list.length - 1 ? 'See the result' : 'Next'}</button
 			>
 		{:else}
-			<button class="btn" onclick={() => answer(true)}>Sign</button>
-			<button class="btn alt" onclick={() => answer(false)}>Reject</button>
+			<button class="btn" onclick={() => answer(true)}><Icon name="yes" /> Sign</button>
+			<button class="btn alt" onclick={() => answer(false)}><Icon name="no" /> Reject</button>
 		{/if}
 	</div>
 {/if}
@@ -98,7 +99,7 @@
 		overflow: hidden;
 	}
 	.bar {
-		background: var(--sky);
+		background: var(--stone-200);
 		padding: 10px 14px;
 		font-weight: 600;
 		font-size: 15px;
@@ -108,19 +109,19 @@
 		width: 10px;
 		height: 10px;
 		border-radius: 50%;
-		background: var(--water);
+		background: var(--sage-600);
 		margin-right: 4px;
 	}
 	.page dl {
 		padding: 18px;
 	}
 	.device {
-		background: linear-gradient(#0d4a4c, #062a2b);
+		background: linear-gradient(var(--sage-800), var(--ink));
 		border-radius: 26px;
 		padding: 20px 20px 14px;
 	}
 	.lcd {
-		background: #d9e8c8;
+		background: var(--sage-200);
 		border-radius: 8px;
 		padding: 12px 16px;
 	}
@@ -137,7 +138,7 @@
 		width: 62px;
 		height: 12px;
 		border-radius: 6px;
-		background: var(--sky);
+		background: var(--sage-200);
 	}
 	dl {
 		margin: 0;

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Icon from '$lib/Icon.svelte';
 	import { CHECKS, alerts, day } from './logic';
 	let seed = $state(1);
 	let timeout = $state(400);
@@ -35,7 +36,7 @@
 						x={o.from * 10 - 2}
 						width={(o.to - o.from + 1) * 10 + 2}
 						height="200"
-						fill="#ffd9c0"
+						fill="var(--coral-100)"
 					/>
 				{/each}
 			{/if}
@@ -45,12 +46,12 @@
 					y={y(ms)}
 					width="7"
 					height={200 - y(ms)}
-					fill={ms > timeout ? '#f47a2c' : '#0d4a4c'}
+					fill={ms > timeout ? 'var(--coral)' : 'var(--sage-600)'}
 				/>
 			{/each}
 			<path
 				d="M0 {y(timeout)} H{CHECKS * 10}"
-				stroke="#062a2b"
+				stroke="var(--ink)"
 				stroke-width="3"
 				vector-effect="non-scaling-stroke"
 			/>
@@ -60,7 +61,7 @@
 						y="204"
 						width="11"
 						height="16"
-						fill="#b3261e"
+						fill="var(--crimson)"
 					/>{/each}
 			{/if}
 		</svg>
@@ -104,7 +105,7 @@
 		<div class="row">
 			<button class="btn" disabled={ran} onclick={() => (ran = true)}>Run the day</button>
 			{#if ran && perfect}<button class="btn alt" onclick={tomorrow}
-					>Try the same settings tomorrow</button
+					><Icon name="again" /> Try the same settings tomorrow</button
 				>{/if}
 		</div>
 	</div>
@@ -130,7 +131,7 @@
 		display: block;
 		width: 100%;
 		height: 44px;
-		accent-color: var(--water);
+		accent-color: var(--sage-600);
 		margin: 0;
 	}
 	.verdict {

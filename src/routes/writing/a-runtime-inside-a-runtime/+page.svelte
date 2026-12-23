@@ -125,7 +125,7 @@ let broker_fut = {
 
 <style>
 	.top {
-		background: var(--sky);
+		background: var(--sage-200);
 	}
 	.top p {
 		font-size: 21px;
@@ -135,7 +135,7 @@ let broker_fut = {
 	article .inner {
 		background: var(--white);
 		border-radius: 12px;
-		padding: clamp(0px, 3vw, 40px);
+		padding: clamp(18px, 3vw, 40px);
 		max-width: 760px;
 	}
 	article {
@@ -147,7 +147,7 @@ let broker_fut = {
 	}
 	pre {
 		font: 15px/1.6 var(--mono);
-		background: var(--ink);
+		background: var(--sage-900);
 		color: var(--white);
 		padding: 18px 20px;
 		border-radius: 8px;
@@ -165,7 +165,7 @@ let broker_fut = {
 		margin-bottom: 16px;
 	}
 	.guess [aria-pressed='true'] {
-		background: var(--ink);
+		background: var(--sage-900);
 		color: var(--white);
 	}
 	.verdict {

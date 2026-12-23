@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Icon from '$lib/Icon.svelte';
 	import { FIELDS, applicants, type Field } from './logic';
 	let seed = $state(1);
 	let at = $state(0);
@@ -40,7 +41,7 @@
 				? 'Nobody got past you, and nobody was turned away.'
 				: 'Near misses are why this job went to software.'}
 		</p>
-		<button class="btn" onclick={again}>New applicants</button>
+		<button class="btn" onclick={again}><Icon name="again" /> New applicants</button>
 	</div>
 {:else}
 	<p>
@@ -48,25 +49,28 @@
 	</p>
 	<div class="card">
 		<svg viewBox="0 0 120 140" aria-hidden="true">
-			<rect width="120" height="140" fill="#bfe3ee" />
-			<path d="M10 140 Q14 98 60 98 Q106 98 110 140Z" fill={at % 2 ? '#f47a2c' : '#0d4a4c'} />
+			<rect width="120" height="140" fill="var(--sage-200)" />
+			<path
+				d="M10 140 Q14 98 60 98 Q106 98 110 140Z"
+				fill={at % 2 ? 'var(--coral)' : 'var(--sage-600)'}
+			/>
 			<path d="M48 80 H72 V104 Q60 114 48 104Z" fill={SKIN[(at + 1) % 4]} />
 			<ellipse cx="60" cy="60" rx="27" ry="33" fill={SKIN[at % 4]} />
 			<path
 				d={at % 3
 					? 'M31 58 Q28 20 60 20 Q92 20 89 58 Q80 38 60 38 Q40 38 31 58Z'
 					: 'M28 86 Q18 16 60 16 Q102 16 92 86 Q90 40 60 36 Q30 40 28 86Z'}
-				fill="#062a2b"
+				fill="var(--ink)"
 			/>
-			<circle cx="50" cy="60" r="3.5" fill="#062a2b" /><circle
+			<circle cx="50" cy="60" r="3.5" fill="var(--ink)" /><circle
 				cx="70"
 				cy="60"
 				r="3.5"
-				fill="#062a2b"
+				fill="var(--ink)"
 			/>
 			<path
 				d="M51 76 Q60 82 69 76"
-				stroke="#062a2b"
+				stroke="var(--ink)"
 				stroke-width="3"
 				fill="none"
 				stroke-linecap="round"
@@ -139,7 +143,7 @@
 		min-height: 46px;
 		text-align: left;
 		padding: 8px 12px;
-		background: var(--peach);
+		background: var(--stone-100);
 		border: 2px solid transparent;
 		border-radius: 6px;
 		font-size: 18px;
@@ -149,7 +153,7 @@
 		border-color: var(--ink);
 	}
 	.hit button {
-		background: var(--lemon);
+		background: var(--amber);
 		border-color: var(--ink);
 	}
 	.foot {

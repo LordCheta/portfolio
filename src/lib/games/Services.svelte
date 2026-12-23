@@ -117,18 +117,18 @@
 	.gauge {
 		position: relative;
 		height: 170px;
-		background: #e3eded;
+		background: var(--stone-100);
 		margin: 6px 0;
 		overflow: hidden;
 	}
 	.load {
 		position: absolute;
 		inset: auto 0 0;
-		background: var(--water);
+		background: var(--sage-600);
 		transition: height 0.4s linear;
 	}
 	.hot .load {
-		background: var(--orange);
+		background: var(--coral);
 	}
 	.cap {
 		position: absolute;

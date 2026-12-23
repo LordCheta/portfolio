@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Icon from '$lib/Icon.svelte';
 	import { onDestroy } from 'svelte';
 	import { MIN_AGE, cleanName, revealName, type NameEnd, type NameMove } from './logic';
 
@@ -90,7 +91,8 @@
 						{age === 1 ? 'block' : 'blocks'} old. Now the name is public, and the bot is racing you.{/if}
 				</p>
 			</div>
-			<button class="btn" onclick={again}>{end === 'won' ? 'Play again' : 'Try another way'}</button
+			<button class="btn" onclick={again}
+				><Icon name="again" /> {end === 'won' ? 'Play again' : 'Try another way'}</button
 			>
 		{/if}
 	{/if}
@@ -119,7 +121,7 @@
 		border-radius: 0;
 	}
 	input::placeholder {
-		color: #5f7677;
+		color: var(--slate);
 	}
 	.seen b {
 		display: block;
@@ -135,13 +137,13 @@
 		flex: 1;
 		height: 40px;
 		border-radius: 4px;
-		background: var(--sky);
+		background: var(--sage-200);
 	}
 	i.done {
-		background: var(--water);
+		background: var(--sage-600);
 	}
 	i.need {
-		border-right: 6px solid var(--orange);
+		border-right: 6px solid var(--coral);
 	}
 	.verdict {
 		margin-bottom: 18px;

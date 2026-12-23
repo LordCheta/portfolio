@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Icon from '$lib/Icon.svelte';
 	import { exchange, fill, nextMatch, type Incoming, type Order } from './logic';
 	let seed = $state(1);
 	let book = $state.raw<Order[]>(exchange(1).book);
@@ -64,7 +65,7 @@
 					? 'no mistakes. A fair market.'
 					: `${mistakes} ${mistakes === 1 ? 'mistake' : 'mistakes'}. Every one is an angry customer.`}
 			</p>
-			<button class="btn" onclick={again}>Open another day</button>
+			<button class="btn" onclick={again}><Icon name="again" /> Open another day</button>
 		</div>
 	{:else}
 		<p class="verdict">
@@ -113,13 +114,13 @@
 	}
 	.book button {
 		min-height: 48px;
-		border: 2px solid var(--water);
+		border: 2px solid var(--sage-600);
 		border-radius: 8px;
 		background: var(--white);
 		font-weight: 500;
 	}
 	.book button:hover {
-		background: var(--sky);
+		background: var(--sage-200);
 	}
 	.book b {
 		font-size: 22px;
@@ -130,7 +131,7 @@
 		width: 16px;
 		height: 16px;
 		border-radius: 50%;
-		background: var(--lemon);
+		background: var(--amber);
 		border: 2px solid var(--ink);
 		margin-right: -5px;
 		vertical-align: -2px;

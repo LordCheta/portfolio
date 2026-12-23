@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Icon from '$lib/Icon.svelte';
 	import { AUDITS, BALLS, DRAWS, lottery } from './logic';
 	const NAMES = ['Golden Wheel', 'Lucky Six', 'Star Draw', 'Big Bola'];
 	const empty = () => NAMES.map(() => Array<number>(BALLS).fill(0));
@@ -58,7 +59,7 @@
 					? `Right. ${NAMES[game.rigged]} was favouring ball ${game.ball + 1}, and you had ${left} audits to spare.`
 					: `${NAMES[accused]} was honest. ${NAMES[game.rigged]} was favouring ball ${game.ball + 1}.`}
 			</p>
-			<button class="btn" onclick={again}>New licences</button>
+			<button class="btn" onclick={again}><Icon name="again" /> New licences</button>
 		{/if}
 	</div>
 </div>
@@ -89,12 +90,12 @@
 	}
 	.bars i {
 		width: 100%;
-		background: var(--water);
+		background: var(--sage-600);
 		max-height: calc(100% - 26px);
 		transition: height 0.25s;
 	}
 	.bad .bars i {
-		background: var(--orange);
+		background: var(--coral);
 	}
 	.bars span {
 		width: 100%;

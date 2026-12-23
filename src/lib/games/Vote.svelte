@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Icon from '$lib/Icon.svelte';
 	import { ballot, bestBallot, tally } from './logic';
 	let seed = $state(1);
 	let chosen = $state<number[]>([]);
@@ -58,8 +59,12 @@
 				{:else}Rejected. More votes against than for.{/if}
 			</p>
 			<div class="row">
-				{#if !t.passed}<button class="btn" onclick={() => again(false)}>Try again</button>{/if}
-				<button class="btn alt" onclick={() => again(true)}>New proposal</button>
+				{#if !t.passed}<button class="btn" onclick={() => again(false)}
+						><Icon name="again" /> Try again</button
+					>{/if}
+				<button class="btn alt" onclick={() => again(true)}
+					><Icon name="again" /> New proposal</button
+				>
 			</div>
 		{:else}
 			<button class="btn" disabled={!chosen.length} onclick={() => (open = true)}
@@ -80,7 +85,7 @@
 		gap: 2px;
 		text-align: left;
 		padding: 12px 14px;
-		border: 2px solid var(--water);
+		border: 2px solid var(--sage-600);
 		border-radius: 8px;
 		background: var(--white);
 		font-weight: 500;
@@ -89,12 +94,12 @@
 		font-size: 20px;
 	}
 	.people button[aria-pressed='true'] {
-		background: var(--water);
+		background: var(--sage-600);
 		color: var(--white);
 	}
 	.people button:disabled:not([aria-pressed='true']) {
-		border-color: #c5d3d3;
-		color: #5f7677;
+		border-color: var(--stone-300);
+		color: var(--slate);
 	}
 	@media (max-width: 600px) {
 		.people {
@@ -105,17 +110,17 @@
 		position: relative;
 		display: flex;
 		height: 40px;
-		background: #e3eded;
+		background: var(--stone-100);
 		margin: 24px 0 12px;
 	}
 	.bar i {
 		transition: width 0.25s;
 	}
 	.for {
-		background: var(--water);
+		background: var(--sage-600);
 	}
 	.against {
-		background: var(--orange);
+		background: var(--coral);
 	}
 	u {
 		position: absolute;

@@ -1,16 +1,58 @@
+/*
+ * Colours from Volkan's "a clean palette" (x.com/volkanakielle/status/2127090722142892328).
+ * Neutrals carry the page and sage leads: buttons and dark panels. In the
+ * bridge, amber is always Bitcoin and sky is always Rootstock. The project
+ * tiles mix the whole palette.
+ */
+@font-face {
+	font-family: Allo;
+	src: url('./lib/fonts/allo-sharp.woff2') format('woff2');
+	font-weight: 100 900;
+	font-display: swap;
+}
 :root {
 	color-scheme: light;
-	--ink: #062a2b;
-	--water: #0d4a4c;
-	--orange: #f47a2c;
-	--peach: #ffd9c0;
-	--lemon: #ffe36e;
-	--sky: #bfe3ee;
-	--rose: #f9b9b7;
+	--paper: #f3f1ec;
 	--white: #fff;
-	--good: #0b6b4a;
-	--bad: #b3261e;
-	--sans: 'Overpass Variable', Overpass, 'Helvetica Neue', Arial, sans-serif;
+	--stone-100: #efebe2;
+	--stone-200: #dad6cd;
+	--stone-300: #c1bdb5;
+	--slate: #5b5f66;
+	--graphite-500: #878683;
+	--graphite-600: #6d6c69;
+	--ink: #1f1e1c;
+	--sage-200: #cbdfc6;
+	--sage-300: #aec5ab;
+	--sage-400: #90aa8d;
+	--sage-500: #6e8a6a;
+	--sage-600: #5b7457;
+	--sage-700: #435942;
+	--sage-800: #2e3f2c;
+	--sage-900: #1a2817;
+	--indigo-300: #a5b8ff;
+	--indigo: #3a4fd1;
+	--indigo-800: #202e84;
+	--sky-100: #dbeefd;
+	--sky-200: #b5ddff;
+	--sky-700: #1e5880;
+	--coral-100: #ffe4dd;
+	--coral-200: #fdc9bc;
+	--coral: #e2664b;
+	--amber-100: #ffe7c8;
+	--amber-200: #fcd091;
+	--amber: #e0a23a;
+	--amber-700: #6f4a03;
+	--crimson: #c23b3b;
+	--crimson-700: #912727;
+	/* Backgrounds a project can have; see Tone in projects.ts. */
+	--tone-stone: var(--stone-200);
+	--tone-sage: var(--sage-200);
+	--tone-forest: var(--sage-800);
+	--tone-sky: var(--sky-200);
+	--tone-amber: var(--amber-200);
+	--tone-coral: var(--coral-200);
+	--tone-indigo: var(--indigo-800);
+	--sans: Allo, 'Helvetica Neue', Arial, sans-serif;
 	--mono: 'Overpass Mono Variable', ui-monospace, Menlo, monospace;
 }
 * {
@@ -22,7 +64,7 @@ html {
 }
 body {
 	margin: 0;
-	background: var(--white);
+	background: var(--paper);
 	color: var(--ink);
 	font: 17px/1.55 var(--sans);
 	overflow-x: clip;
@@ -40,9 +82,9 @@ body {
 h1,
 h2,
 h3 {
-	font-weight: 800;
-	line-height: 1.05;
-	letter-spacing: -0.025em;
+	font-weight: 700;
+	line-height: 1.08;
+	letter-spacing: -0.008em;
 	margin: 0 0 0.5em;
 	text-wrap: balance;
 }
@@ -54,7 +96,7 @@ h2 {
 }
 h3 {
 	font-size: 22px;
-	letter-spacing: -0.015em;
+	letter-spacing: 0;
 }
 p {
 	margin: 0 0 1em;
@@ -70,7 +112,7 @@ a:hover {
 	text-decoration-thickness: 3px;
 }
 :focus-visible {
-	outline: 3px solid var(--ink);
+	outline: 3px solid var(--sage-600);
 	outline-offset: 3px;
 	box-shadow: 0 0 0 3px var(--white);
 }
@@ -91,23 +133,25 @@ button:disabled {
 	align-items: center;
 	justify-content: center;
 	min-height: 48px;
-	padding: 12px 20px 10px;
-	border: 2px solid var(--ink);
+	padding: 11px 20px;
+	gap: 9px;
+	border: 2px solid var(--sage-600);
 	border-radius: 8px;
-	background: var(--ink);
+	background: var(--sage-600);
 	color: var(--white);
-	font: 700 17px/1.2 var(--sans);
+	font: 600 17px/1.2 var(--sans);
 	text-decoration: none;
 }
 .btn:hover:not(:disabled) {
-	background: var(--water);
+	background: var(--sage-700);
 }
 .btn.alt {
+	border-color: var(--ink);
 	background: var(--white);
 	color: var(--ink);
 }
 .btn.alt:hover:not(:disabled) {
-	background: var(--peach);
+	background: var(--stone-100);
 }
 .btn:disabled {
 	opacity: 0.45;

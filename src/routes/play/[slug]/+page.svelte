@@ -1,7 +1,9 @@
 <script lang="ts">
+	import Icon from '$lib/Icon.svelte';
 	import type { Component } from 'svelte';
 	import Evidence from '$lib/Evidence.svelte';
 	import Messages from '$lib/Messages.svelte';
+	import { isDark } from '$lib/projects';
 	import Head from '$lib/Head.svelte';
 	import Pic from '$lib/Pic.svelte';
 	import Bridge from '$lib/games/Bridge.svelte';
@@ -41,10 +43,7 @@
 		<p class="hook">{p.hook}</p>
 	</Bridge>
 {:else}
-	<section
-		class={['band stage', { dark: p.tone === 'teal' }]}
-		style:background="var(--{p.tone === 'teal' ? 'water' : p.tone})"
-	>
+	<section class={['band stage', { dark: isDark(p.tone) }]} style:background="var(--tone-{p.tone})">
 		<div class="inner">
 			<div class="top">
 				<div>
@@ -84,7 +83,7 @@
 </section>
 
 <a class="next band" href="/play/{data.next.slug}">
-	<span class="inner">Next game: <b>{data.next.game}</b></span>
+	<span class="inner">Next game: <b>{data.next.game}</b> <Icon name="next" /></span>
 </a>
 
 <style>
@@ -129,7 +128,8 @@
 	}
 	.next {
 		display: block;
-		background: var(--lemon);
+		background: var(--sage-600);
+		color: var(--white);
 		padding-block: 30px;
 		text-decoration: none;
 		font-size: 24px;

@@ -177,7 +177,7 @@
 	}
 	.lanes {
 		position: relative;
-		background: linear-gradient(90deg, var(--peach) 50%, var(--sky) 50%);
+		background: linear-gradient(90deg, var(--amber-100) 50%, var(--sky-100) 50%);
 		border-radius: 12px;
 		overflow: hidden;
 		padding: 18px clamp(12px, 2.5vw, 32px) 24px;
@@ -281,7 +281,7 @@
 		width: 14px;
 		height: 14px;
 		border-radius: 50%;
-		background: var(--lemon);
+		background: var(--amber);
 		border: 3px solid var(--ink);
 		animation: go 4s linear infinite;
 		animation-delay: calc(var(--i) * 0.5s);

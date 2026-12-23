@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Icon from '$lib/Icon.svelte';
 	import Head from '$lib/Head.svelte';
 	import { site } from '$lib/site';
 
@@ -76,8 +77,9 @@
 			<a href={site.github}>github.com/LordCheta</a>
 		</p>
 		<p class="row screen">
-			<button class="btn" onclick={() => print()}>Print or save as PDF</button>
-			<a class="btn alt" href="/work">See the evidence</a>
+			<button class="btn" onclick={() => print()}><Icon name="print" /> Print or save as PDF</button
+			>
+			<a class="btn alt" href="/work"><Icon name="evidence" /> See the evidence</a>
 		</p>
 		<p>
 			Protocol and backend engineer with 6+ years building decentralized, distributed and financial
@@ -124,7 +126,7 @@
 		z-index: 1;
 		background: var(--white);
 		border-radius: 12px;
-		padding: clamp(0px, 3vw, 40px);
+		padding: clamp(18px, 3vw, 40px);
 		max-width: 820px;
 		margin-inline: auto;
 	}
@@ -192,6 +194,7 @@
 			padding: 0;
 		}
 		.sheet {
+			padding: 0;
 			font-size: 10.5pt;
 			line-height: 1.35;
 			max-width: none;

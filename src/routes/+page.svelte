@@ -1,9 +1,10 @@
 <script lang="ts">
+	import Icon from '$lib/Icon.svelte';
 	import Bridge from '$lib/games/Bridge.svelte';
 	import Head from '$lib/Head.svelte';
 	import Pic from '$lib/Pic.svelte';
 	import Needs from '$lib/Needs.svelte';
-	import { projects } from '$lib/projects';
+	import { isDark, projects } from '$lib/projects';
 	const rest = projects.slice(1);
 </script>
 
@@ -30,9 +31,9 @@
 	<div class="tiles">
 		{#each rest as p (p.slug)}
 			<a
-				class={{ dark: p.tone === 'teal' }}
+				class={{ dark: isDark(p.tone) }}
 				href="/play/{p.slug}"
-				style:background="var(--{p.tone === 'teal' ? 'water' : p.tone})"
+				style:background="var(--tone-{p.tone})"
 			>
 				<div class="pic"><Pic slug={p.slug} /></div>
 				<div class="text">
@@ -49,8 +50,8 @@
 	<div class="inner">
 		<Needs />
 		<p class="row more">
-			<a class="btn alt" href="/work">See the evidence</a>
-			<a class="btn alt" href="/cv">Read the CV</a>
+			<a class="btn alt" href="/work"><Icon name="evidence" /> See the evidence</a>
+			<a class="btn alt" href="/cv"><Icon name="document" /> Read the CV</a>
 		</p>
 	</div>
 </section>
@@ -74,7 +75,18 @@
 	.tiles {
 		position: relative;
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, max(280px, 20%)), 1fr));
+		/* Ten tiles: these column counts all divide evenly. */
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+	}
+	@media (max-width: 1100px) {
+		.tiles {
+			grid-template-columns: 1fr 1fr;
+		}
+	}
+	@media (max-width: 560px) {
+		.tiles {
+			grid-template-columns: 1fr;
+		}
 	}
 	.tiles a {
 		display: flex;

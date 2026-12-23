@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Icon from '$lib/Icon.svelte';
 	import { onMount, tick } from 'svelte';
 	import BridgeScene, { type Scene } from './BridgeScene.svelte';
 	import { loadEngine, type Engine, type LastStep, type Round } from '$lib/bridge';
@@ -164,8 +165,12 @@
 						instead. You’re one of the operators guarding it.
 					</p>
 					<div class="row">
-						<button class="btn sun" onclick={() => go('bribe')}>Steal it</button>
-						<button class="btn ghost" onclick={() => show(0)}>Show me how it works</button>
+						<button class="btn sun" onclick={() => go('bribe')}
+							><Icon name="steal" /> Steal it</button
+						>
+						<button class="btn ghost" onclick={() => show(0)}
+							><Icon name="tour" /> Show me how it works</button
+						>
 					</div>
 				</div>
 			{:else if phase === 'tour'}
@@ -175,10 +180,13 @@
 						<p class="note">Step {tour + 1} of {TOUR.length}</p>
 					</div>
 					<div class="row">
-						{#if tour > 0}<button class="btn ghost" onclick={() => show(tour - 1)}>Back</button
+						{#if tour > 0}<button class="btn ghost" onclick={() => show(tour - 1)}
+								><Icon name="back" /> Back</button
 							>{/if}
 						{#if tour < TOUR.length - 1}
-							<button class="btn sun" onclick={() => show(tour + 1)}>Next</button>
+							<button class="btn sun" onclick={() => show(tour + 1)}
+								>Next <Icon name="next" /></button
+							>
 						{:else}
 							<button class="btn sun" onclick={() => go('bribe')}>Try lying</button>
 						{/if}
@@ -244,7 +252,7 @@
 						</p>
 					</div>
 					<div class="row">
-						<button class="btn sun" onclick={reset}>Try another way</button>
+						<button class="btn sun" onclick={reset}><Icon name="again" /> Try another way</button>
 						<a class="btn ghost" href="#games">Play the other games</a>
 					</div>
 				</div>
@@ -291,7 +299,7 @@
 	.hero {
 		display: flex;
 		flex-direction: column;
-		background: var(--orange);
+		background: var(--paper);
 		min-height: calc(100svh - 64px);
 	}
 	.title {
@@ -317,7 +325,7 @@
 		z-index: 1;
 		display: grid;
 		grid-template-columns: repeat(8, minmax(0, 1fr));
-		background: var(--ink);
+		background: var(--sage-900);
 		border-block: 6px solid var(--ink);
 		gap: 3px;
 	}
@@ -325,20 +333,24 @@
 		height: 58px;
 		border: 0;
 		padding: 0;
-		background: linear-gradient(var(--water) 0 46%, var(--peach) 46% 54%, var(--water) 54%);
+		background: linear-gradient(
+			var(--sage-800) 0 46%,
+			var(--stone-300) 46% 54%,
+			var(--sage-800) 54%
+		);
 		color: var(--ink);
 		border-radius: 0;
 		transition: background-color 0.15s;
 	}
 	.road.live button {
-		background: var(--peach);
+		background: var(--stone-100);
 	}
 	.road.live button:hover,
 	.road.live button.lie {
-		background: var(--rose);
+		background: var(--coral-200);
 	}
 	.road.live button:focus-visible {
-		outline: 4px solid var(--lemon);
+		outline: 4px solid var(--amber);
 		outline-offset: -4px;
 		box-shadow: none;
 	}
@@ -349,7 +361,7 @@
 	.water {
 		position: relative;
 		z-index: 1;
-		background: var(--water);
+		background: var(--sage-900);
 		color: var(--white);
 		padding: 26px max(5vw, 16px) 30px;
 		min-height: 190px;
@@ -375,22 +387,22 @@
 		max-width: 720px;
 	}
 	.sun {
-		background: var(--lemon);
-		border-color: var(--lemon);
+		background: var(--white);
+		border-color: var(--white);
 		color: var(--ink);
 	}
 	.sun:hover:not(:disabled) {
-		background: var(--white);
+		background: var(--stone-200);
 	}
 	.ghost {
 		background: transparent;
 		border-color: var(--white);
 	}
 	.ghost:hover {
-		background: var(--ink) !important;
+		background: var(--sage-800) !important;
 	}
 	.water :focus-visible {
-		outline-color: var(--lemon);
+		outline-color: var(--amber);
 		box-shadow: none;
 	}
 	.bribes {
@@ -408,7 +420,7 @@
 	.bribes input {
 		width: 22px;
 		height: 22px;
-		accent-color: var(--lemon);
+		accent-color: var(--amber);
 	}
 	.sum,
 	.note {
@@ -427,10 +439,10 @@
 		padding: 4px 6px;
 	}
 	.bad {
-		color: var(--rose);
+		color: var(--coral-200);
 	}
 	.first {
-		background: var(--lemon);
+		background: var(--amber);
 		color: var(--ink);
 	}
 	@media (max-width: 600px) {

@@ -149,7 +149,7 @@
 		justify-content: space-between;
 		align-items: center;
 		padding: 10px 16px 8px;
-		background: var(--peach);
+		background: var(--stone-100);
 		font-size: 20px;
 	}
 	li.me {

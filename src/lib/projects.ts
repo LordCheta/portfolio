@@ -1,4 +1,6 @@
-export type Tone = 'orange' | 'teal' | 'peach' | 'lemon' | 'sky' | 'rose';
+export type Tone = 'stone' | 'sage' | 'forest' | 'sky' | 'amber' | 'coral' | 'indigo';
+/** Tones that need light text on top. */
+export const isDark = (tone: Tone) => tone === 'forest' || tone === 'indigo';
 export type Project = {
 	slug: string;
 	project: string;
@@ -34,7 +36,7 @@ export const projects: Project[] = [
 		idea: 'Bitcoin cannot run a big program, but it can check one instruction. So the two sides narrow their disagreement until one instruction is left. The bridge stays safe as long as a single operator is honest.',
 		simplified:
 			'The hash chain and the search are real and run in Rust, but the program is a toy and the amounts are invented. The real protocol adds time locks, pre-signed transactions and proof-of-work checks. The client is experimental software and not meant for real funds.',
-		tone: 'orange',
+		tone: 'stone',
 		links: [
 			{
 				url: 'https://rootstock.io/blog/union-a-trust-minimized-bridge-for-bitcoin/',
@@ -101,7 +103,7 @@ export const projects: Project[] = [
 		idea: 'A hardware wallet shows what you are really signing on its own screen. If a web page is compromised, that small screen is the only thing telling the truth.',
 		simplified:
 			'The requests, addresses and amounts are made up. Real devices ask you to page through more detail.',
-		tone: 'peach',
+		tone: 'sage',
 		prs: [
 			{ repo: 'RootstockCollective/dao-frontend', n: 1024, what: 'Ledger support in the DAO app' },
 			{
@@ -127,7 +129,7 @@ export const projects: Project[] = [
 		idea: 'A proposal needs more votes for than against, and enough votes in total to count. Going after the biggest holders first is the obvious plan, and often the wrong one.',
 		simplified:
 			'The holders and numbers are invented. Real votes also involve delegation and set voting periods.',
-		tone: 'teal',
+		tone: 'forest',
 		repos: [
 			'RootstockCollective/dao-frontend',
 			'RootstockCollective/dao-contracts',
@@ -155,7 +157,7 @@ export const projects: Project[] = [
 		idea: 'Compliance rules and partners change all the time. If each partner is a swappable piece and the payment message stays the same, a new rule means a new route, not a rewrite.',
 		simplified:
 			'The partners, fees, times and limits are invented, and this is not the original product.',
-		tone: 'lemon',
+		tone: 'amber',
 		privateNote: 'Private work, so there is no code to link. Ask me about the design.'
 	},
 	{
@@ -169,7 +171,7 @@ export const projects: Project[] = [
 		idea: 'Verification compares what a person claims with what a trusted record says. The hard cases are nearly right: two swapped digits, or the house next door.',
 		simplified:
 			'All of the people are invented. The real service was software doing this through an API, not a person with a clipboard.',
-		tone: 'rose',
+		tone: 'stone',
 		privateNote:
 			'Company code, so there is nothing public to link. I can talk through the architecture.'
 	},
@@ -184,7 +186,7 @@ export const projects: Project[] = [
 		idea: 'When one big application is split into services, each part can grow on its own. Capacity can go exactly where the traffic is, and one busy service no longer slows the others.',
 		simplified:
 			'Real systems scale automatically and take longer to start. Here, you are the autoscaler.',
-		tone: 'sky',
+		tone: 'indigo',
 		privateNote:
 			'Company systems. The figures are from my CV, and I can explain how they were reached.'
 	},
@@ -199,7 +201,7 @@ export const projects: Project[] = [
 		idea: 'A regulator cannot watch every draw. It samples, looks for patterns that chance would not produce, and spends its limited audits where the evidence points.',
 		simplified:
 			'The operators and the cheating are made up. The real portal handled licences and records, and nothing here refers to a real company.',
-		tone: 'lemon',
+		tone: 'coral',
 		privateNote: 'Government client work, so there is nothing public to link.'
 	},
 	{
@@ -213,7 +215,7 @@ export const projects: Project[] = [
 		idea: 'An exchange must be fair in a way anyone can check: the best price fills first, and at the same price, whoever came first goes first.',
 		simplified:
 			'This shows how exchanges match orders in general. It is not Obiex’s own design, and the prices are invented.',
-		tone: 'teal',
+		tone: 'sage',
 		privateNote: 'Company code, so there is nothing public to link.'
 	},
 	{
@@ -226,7 +228,7 @@ export const projects: Project[] = [
 		hook: 'Five matches, four rivals, one leaderboard.',
 		idea: 'Predictions lock before kick-off, results are scored by one simple rule, and the table reorders the moment a score lands. Everyone must see the same order.',
 		simplified: 'The teams, rivals and points rule are invented for this page.',
-		tone: 'orange',
+		tone: 'forest',
 		privateNote: 'Company code, so there is nothing public to link.'
 	},
 	{
@@ -239,7 +241,7 @@ export const projects: Project[] = [
 		hook: 'Too jumpy and nobody sleeps. Too calm and nobody knows.',
 		idea: 'Monitoring is a trade-off. A single slow answer means nothing, several in a row mean trouble, and an alarm that cries wolf gets ignored.',
 		simplified: 'The day of traffic is generated. Real monitors also check from several places.',
-		tone: 'peach',
+		tone: 'sky',
 		privateNote: 'Internship work, so there is nothing public to link.'
 	}
 ];

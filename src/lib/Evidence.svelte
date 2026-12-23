@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Icon from '$lib/Icon.svelte';
 	import { listUrl, prUrl } from './evidence';
 	import type { Project } from './projects';
 	let { p }: { p: Project } = $props();
@@ -7,19 +8,21 @@
 {#if p.repos}
 	<ul class="counts">
 		{#each p.repos as r (r)}
-			<li><a href={listUrl(r)}>My merged work in {r.split('/')[1]}</a></li>
+			<li><a href={listUrl(r)}>My merged work in {r.split('/')[1]}&nbsp;<Icon name="out" /></a></li>
 		{/each}
 	</ul>
 {/if}
 {#if p.links}
 	<ul>
-		{#each p.links as l (l.url)}<li><a href={l.url}>{l.text}</a></li>{/each}
+		{#each p.links as l (l.url)}<li>
+				<a href={l.url}>{l.text}&nbsp;<Icon name="out" /></a>
+			</li>{/each}
 	</ul>
 {/if}
 {#if p.prs}
 	<ul>
 		{#each p.prs as x (x.repo + x.n)}
-			<li><a href={prUrl(x.repo, x.n)}>{x.what}</a></li>
+			<li><a href={prUrl(x.repo, x.n)}>{x.what}&nbsp;<Icon name="out" /></a></li>
 		{/each}
 	</ul>
 {/if}

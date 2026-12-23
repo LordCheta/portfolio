@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Icon from '$lib/Icon.svelte';
 	import Evidence from '$lib/Evidence.svelte';
 	import Head from '$lib/Head.svelte';
 	import Pic from '$lib/Pic.svelte';
@@ -29,13 +30,13 @@
 				href="/play/{p.slug}"
 				tabindex="-1"
 				aria-hidden="true"
-				style:background="var(--{p.tone === 'teal' ? 'water' : p.tone})"><Pic slug={p.slug} /></a
+				style:background="var(--tone-{p.tone})"><Pic slug={p.slug} /></a
 			>
 			<div>
 				<h2>{p.project}</h2>
 				<p class="when">{p.org}, {p.years}</p>
 				<p>{p.did}</p>
-				<a class="btn" href="/play/{p.slug}">Play “{p.game}”</a>
+				<a class="btn" href="/play/{p.slug}"><Icon name="play" /> Play “{p.game}”</a>
 			</div>
 			<div>
 				<h3>{p.prs ? 'Public evidence' : 'No public evidence'}</h3>
@@ -73,7 +74,8 @@
 
 <style>
 	.top {
-		background: var(--orange);
+		background: var(--sage-600);
+		color: var(--white);
 	}
 	.top p {
 		font-size: 20px;
@@ -84,7 +86,7 @@
 		padding-block: 36px;
 	}
 	article:nth-of-type(even) {
-		background: #f1f6f6;
+		background: var(--white);
 	}
 	article .inner {
 		display: grid;
@@ -106,7 +108,7 @@
 		border-radius: 8px;
 	}
 	.more {
-		background: var(--peach);
+		background: var(--stone-200);
 	}
 	.more .inner {
 		display: grid;

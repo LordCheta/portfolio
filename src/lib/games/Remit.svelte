@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Icon from '$lib/Icon.svelte';
 	import { LAYERS, bestRoute, payments, route } from './logic';
 	let seed = $state(1);
 	let round = $state(0);
@@ -56,7 +57,7 @@
 		{#if sent && got}
 			{#if got.problems.length}
 				<p class="verdict">Sent back. {got.problems.join(' ')}</p>
-				<button class="btn" onclick={retry}>Change the route</button>
+				<button class="btn" onclick={retry}><Icon name="again" /> Change the route</button>
 			{:else}
 				<p class="verdict">
 					{money(got.received)} arrived in {got.minutes} minutes.
@@ -100,7 +101,7 @@
 		display: grid;
 		padding: 10px 14px;
 		margin-bottom: 8px;
-		border: 2px solid var(--water);
+		border: 2px solid var(--sage-600);
 		border-radius: 8px;
 		cursor: pointer;
 		position: relative;
@@ -110,7 +111,7 @@
 		font-size: 18px;
 	}
 	label.on {
-		background: var(--water);
+		background: var(--sage-600);
 		color: var(--white);
 	}
 	input {
@@ -122,11 +123,11 @@
 		outline-offset: 3px;
 	}
 	.no {
-		color: var(--bad);
+		color: var(--crimson);
 		font-weight: 700;
 	}
 	.on .no {
-		color: var(--rose);
+		color: var(--coral-200);
 	}
 	.foot {
 		display: flex;
