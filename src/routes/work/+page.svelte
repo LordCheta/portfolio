@@ -12,7 +12,7 @@
 	description="What I say I did, next to the public evidence for it, or a plain note that there isn’t any."
 />
 
-<section class="band top">
+<section class="band wash top">
 	<div class="inner">
 		<h1>Don’t trust my CV. Check it.</h1>
 		<p>
@@ -74,8 +74,7 @@
 
 <style>
 	.top {
-		background: var(--sage-600);
-		color: var(--white);
+		--tone: var(--sage-200);
 	}
 	.top p {
 		font-size: 20px;
@@ -83,10 +82,10 @@
 		margin: 0;
 	}
 	article {
-		padding-block: 36px;
+		padding-block: 52px;
 	}
 	article:nth-of-type(even) {
-		background: var(--white);
+		background: linear-gradient(transparent, var(--white) 30%, var(--white) 70%, transparent);
 	}
 	article .inner {
 		display: grid;
@@ -106,9 +105,6 @@
 		height: 170px;
 		overflow: hidden;
 		border-radius: 8px;
-	}
-	.more {
-		background: var(--stone-200);
 	}
 	.more .inner {
 		display: grid;

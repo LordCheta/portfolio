@@ -4,7 +4,7 @@
 	import Head from '$lib/Head.svelte';
 	import Pic from '$lib/Pic.svelte';
 	import Needs from '$lib/Needs.svelte';
-	import { isDark, projects } from '$lib/projects';
+	import { projects } from '$lib/projects';
 	const rest = projects.slice(1);
 </script>
 
@@ -30,12 +30,8 @@
 	</div>
 	<div class="tiles">
 		{#each rest as p (p.slug)}
-			<a
-				class={{ dark: isDark(p.tone) }}
-				href="/play/{p.slug}"
-				style:background="var(--tone-{p.tone})"
-			>
-				<div class="pic"><Pic slug={p.slug} /></div>
+			<a href="/play/{p.slug}">
+				<div class="pic"><Pic slug={p.slug} whole /></div>
 				<div class="text">
 					<h3>{p.game}</h3>
 					<p>{p.hook}</p>
@@ -72,14 +68,35 @@
 	.intro p {
 		margin: 0;
 	}
+	/* One wash of colour behind all the tiles: across the columns when there are
+	   five, down the page when there are fewer. It fades out above and below. */
 	.tiles {
-		position: relative;
+		--way: 90deg;
+		margin-top: -1px; /* no hairline between it and the intro */
+		/* Lines the tiles up with the text above; 22px is a tile's own padding. */
+		padding: 20px calc(max(5vw, 16px, (100% - 1240px) / 2) - 22px) 60px;
+		background:
+			linear-gradient(
+				var(--paper),
+				transparent 150px,
+				transparent calc(100% - 170px),
+				var(--paper)
+			),
+			linear-gradient(
+				var(--way),
+				var(--tone-sky) 8%,
+				var(--tone-sage) 30%,
+				var(--tone-amber) 50%,
+				var(--tone-coral) 70%,
+				var(--tone-stone) 92%
+			);
 		display: grid;
 		/* Ten tiles: these column counts all divide evenly. */
 		grid-template-columns: repeat(5, minmax(0, 1fr));
 	}
 	@media (max-width: 1100px) {
 		.tiles {
+			--way: 180deg;
 			grid-template-columns: 1fr 1fr;
 		}
 	}
@@ -89,16 +106,15 @@
 		}
 	}
 	.tiles a {
+		position: relative;
+		z-index: 1;
 		display: flex;
 		flex-direction: column;
 		text-decoration: none;
 	}
-	.dark {
-		color: var(--white);
-	}
 	.pic {
-		height: 190px;
-		overflow: hidden;
+		margin: 24px 22px 0;
+		height: clamp(120px, 10vw, 150px);
 	}
 	.pic :global(svg) {
 		transition: transform 0.25s;

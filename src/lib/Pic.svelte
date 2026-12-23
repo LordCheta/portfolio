@@ -1,5 +1,5 @@
 <script lang="ts">
-	let { slug }: { slug: string } = $props();
+	let { slug, whole = false }: { slug: string; whole?: boolean } = $props();
 	const balls = [
 		{ x: 124, y: 140, c: 'var(--indigo)', n: 4 },
 		{ x: 172, y: 152, c: 'var(--amber)', n: 6 },
@@ -22,8 +22,12 @@
 	];
 </script>
 
-<!-- One big, plain picture per game, meant to be cropped by its tile. -->
-<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<!-- One big, plain picture per game. It fills and crops to its frame unless `whole`. -->
+<svg
+	viewBox="0 0 320 200"
+	preserveAspectRatio={whole ? 'xMinYMax meet' : 'xMidYMax slice'}
+	aria-hidden="true"
+>
 	{#if slug === 'union-bridge'}
 		<circle cx="160" cy="92" r="46" fill="var(--coral)" />
 		<path
@@ -41,7 +45,7 @@
 			fill="var(--tone-sky)"
 		/>
 		<text x="82" y="126" font-size="46" font-weight="800" fill="#fff">.rsk</text>
-		<path d="M249 110 Q300 90 330 20" fill="none" stroke="var(--ink)" stroke-width="6" />
+		<path d="M249 110 Q292 96 304 34" fill="none" stroke="var(--ink)" stroke-width="6" />
 	{:else if slug === 'hardware-wallet'}
 		<g transform="rotate(-10 160 110)"
 			><rect x="50" y="56" width="220" height="104" rx="24" fill="var(--ink)" /><rect
@@ -117,7 +121,7 @@
 				d="M{x + 24} {200 - h}h24v{h}h-24z"
 				fill={i === 1 ? 'var(--amber)' : 'var(--indigo)'}
 			/>{/each}
-		<path d="M20 52h280" stroke="var(--stone-200)" stroke-width="5" stroke-dasharray="14 9" />
+		<path d="M20 52h280" stroke="var(--ink)" stroke-width="5" stroke-dasharray="14 9" />
 	{:else if slug === 'lottery-board'}
 		<circle cx="160" cy="104" r="84" fill="#fff" stroke="var(--ink)" stroke-width="6" />
 		{#each balls as b, i (i)}<circle cx={b.x} cy={b.y} r="24" fill={b.c} /><text

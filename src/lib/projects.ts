@@ -1,6 +1,4 @@
-export type Tone = 'stone' | 'sage' | 'forest' | 'sky' | 'amber' | 'coral' | 'indigo';
-/** Tones that need light text on top. */
-export const isDark = (tone: Tone) => tone === 'forest' || tone === 'indigo';
+export type Tone = 'sky' | 'sage' | 'amber' | 'coral' | 'stone';
 export type Project = {
 	slug: string;
 	project: string;
@@ -129,7 +127,7 @@ export const projects: Project[] = [
 		idea: 'A proposal needs more votes for than against, and enough votes in total to count. Going after the biggest holders first is the obvious plan, and often the wrong one.',
 		simplified:
 			'The holders and numbers are invented. Real votes also involve delegation and set voting periods.',
-		tone: 'forest',
+		tone: 'amber',
 		repos: [
 			'RootstockCollective/dao-frontend',
 			'RootstockCollective/dao-contracts',
@@ -157,7 +155,7 @@ export const projects: Project[] = [
 		idea: 'Compliance rules and partners change all the time. If each partner is a swappable piece and the payment message stays the same, a new rule means a new route, not a rewrite.',
 		simplified:
 			'The partners, fees, times and limits are invented, and this is not the original product.',
-		tone: 'amber',
+		tone: 'coral',
 		privateNote: 'Private work, so there is no code to link. Ask me about the design.'
 	},
 	{
@@ -186,7 +184,7 @@ export const projects: Project[] = [
 		idea: 'When one big application is split into services, each part can grow on its own. Capacity can go exactly where the traffic is, and one busy service no longer slows the others.',
 		simplified:
 			'Real systems scale automatically and take longer to start. Here, you are the autoscaler.',
-		tone: 'indigo',
+		tone: 'sky',
 		privateNote:
 			'Company systems. The figures are from my CV, and I can explain how they were reached.'
 	},
@@ -201,7 +199,7 @@ export const projects: Project[] = [
 		idea: 'A regulator cannot watch every draw. It samples, looks for patterns that chance would not produce, and spends its limited audits where the evidence points.',
 		simplified:
 			'The operators and the cheating are made up. The real portal handled licences and records, and nothing here refers to a real company.',
-		tone: 'coral',
+		tone: 'sage',
 		privateNote: 'Government client work, so there is nothing public to link.'
 	},
 	{
@@ -215,7 +213,7 @@ export const projects: Project[] = [
 		idea: 'An exchange must be fair in a way anyone can check: the best price fills first, and at the same price, whoever came first goes first.',
 		simplified:
 			'This shows how exchanges match orders in general. It is not Obiex’s own design, and the prices are invented.',
-		tone: 'sage',
+		tone: 'amber',
 		privateNote: 'Company code, so there is nothing public to link.'
 	},
 	{
@@ -228,7 +226,7 @@ export const projects: Project[] = [
 		hook: 'Five matches, four rivals, one leaderboard.',
 		idea: 'Predictions lock before kick-off, results are scored by one simple rule, and the table reorders the moment a score lands. Everyone must see the same order.',
 		simplified: 'The teams, rivals and points rule are invented for this page.',
-		tone: 'forest',
+		tone: 'coral',
 		privateNote: 'Company code, so there is nothing public to link.'
 	},
 	{
@@ -241,7 +239,7 @@ export const projects: Project[] = [
 		hook: 'Too jumpy and nobody sleeps. Too calm and nobody knows.',
 		idea: 'Monitoring is a trade-off. A single slow answer means nothing, several in a row mean trouble, and an alarm that cries wolf gets ignored.',
 		simplified: 'The day of traffic is generated. Real monitors also check from several places.',
-		tone: 'sky',
+		tone: 'stone',
 		privateNote: 'Internship work, so there is nothing public to link.'
 	}
 ];

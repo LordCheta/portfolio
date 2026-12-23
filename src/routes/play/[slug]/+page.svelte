@@ -3,7 +3,6 @@
 	import type { Component } from 'svelte';
 	import Evidence from '$lib/Evidence.svelte';
 	import Messages from '$lib/Messages.svelte';
-	import { isDark } from '$lib/projects';
 	import Head from '$lib/Head.svelte';
 	import Pic from '$lib/Pic.svelte';
 	import Bridge from '$lib/games/Bridge.svelte';
@@ -43,7 +42,7 @@
 		<p class="hook">{p.hook}</p>
 	</Bridge>
 {:else}
-	<section class={['band stage', { dark: isDark(p.tone) }]} style:background="var(--tone-{p.tone})">
+	<section class="band wash stage" style:--tone="var(--tone-{p.tone})">
 		<div class="inner">
 			<div class="top">
 				<div>
@@ -90,12 +89,6 @@
 	.stage {
 		padding-top: 28px;
 	}
-	.dark .top {
-		color: var(--white);
-	}
-	.dark .game {
-		color: var(--ink);
-	}
 	.top {
 		display: flex;
 		justify-content: space-between;
@@ -128,8 +121,6 @@
 	}
 	.next {
 		display: block;
-		background: var(--sage-600);
-		color: var(--white);
 		padding-block: 30px;
 		text-decoration: none;
 		font-size: 24px;

@@ -276,6 +276,7 @@
 		</div>
 	</div>
 </section>
+<div class="dawn"></div>
 
 {#snippet hashes(r: Round)}
 	<table class="mono">
@@ -359,8 +360,6 @@
 		font-weight: 600;
 	}
 	.water {
-		position: relative;
-		z-index: 1;
 		background: var(--sage-900);
 		color: var(--white);
 		padding: 26px max(5vw, 16px) 30px;

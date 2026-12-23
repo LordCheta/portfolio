@@ -4,6 +4,7 @@
 	import { page } from '$app/state';
 	import Icon from '$lib/Icon.svelte';
 	import Field from '$lib/Field.svelte';
+	import Logo from '$lib/Logo.svelte';
 	import { site } from '$lib/site';
 
 	let { children } = $props();
@@ -19,9 +20,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header>
 	<a class="name" href="/" aria-label="Home">
-		<svg viewBox="0 0 32 32" aria-hidden="true">
-			<path d="M9 5v19M23 5v19M0 15Q6 13 9 6q7 15 14 0 3 7 9 9M0 24h32" />
-		</svg>
+		<Logo />
 		{#if !home}{site.name}{/if}
 	</a>
 	<nav aria-label="Main">
@@ -33,6 +32,7 @@
 
 <main id="main">{@render children()}</main>
 
+<div class="dusk"></div>
 <footer class="band">
 	<div class="inner">
 		<h2>Say hello</h2>
@@ -86,12 +86,6 @@
 	.name {
 		gap: 10px;
 	}
-	.name svg {
-		width: 34px;
-		fill: none;
-		stroke: currentColor;
-		stroke-width: 2.8;
-	}
 	footer {
 		background: var(--sage-900);
 		color: var(--white);
@@ -103,6 +97,9 @@
 		font-weight: 600;
 	}
 	footer a {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
 		overflow-wrap: anywhere;
 	}
 	@media (max-width: 600px) {

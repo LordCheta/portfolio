@@ -58,7 +58,7 @@ let broker_fut = {
 	description="How a missing setting turned into a Tokio panic that hid the real error, and the small fix."
 />
 
-<div class="band top">
+<div class="band wash top">
 	<div class="inner">
 		<h1>A runtime inside a runtime</h1>
 		<p>One missing setting crashed our Rust service, and the crash hid the reason.</p>
@@ -125,7 +125,7 @@ let broker_fut = {
 
 <style>
 	.top {
-		background: var(--sage-200);
+		--tone: var(--sage-200);
 	}
 	.top p {
 		font-size: 21px;

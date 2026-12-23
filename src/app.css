@@ -18,7 +18,6 @@
 	--stone-200: #dad6cd;
 	--stone-300: #c1bdb5;
 	--slate: #5b5f66;
-	--graphite-500: #878683;
 	--graphite-600: #6d6c69;
 	--ink: #1f1e1c;
 	--sage-200: #cbdfc6;
@@ -31,7 +30,6 @@
 	--sage-900: #1a2817;
 	--indigo-300: #a5b8ff;
 	--indigo: #3a4fd1;
-	--indigo-800: #202e84;
 	--sky-100: #dbeefd;
 	--sky-200: #b5ddff;
 	--sky-700: #1e5880;
@@ -47,11 +45,9 @@
 	/* Backgrounds a project can have; see Tone in projects.ts. */
 	--tone-stone: var(--stone-200);
 	--tone-sage: var(--sage-200);
-	--tone-forest: var(--sage-800);
 	--tone-sky: var(--sky-200);
 	--tone-amber: var(--amber-200);
 	--tone-coral: var(--coral-200);
-	--tone-indigo: var(--indigo-800);
 	--sans: Allo, 'Helvetica Neue', Arial, sans-serif;
 	--mono: 'Overpass Mono Variable', ui-monospace, Menlo, monospace;
 }
@@ -71,6 +67,45 @@ body {
 }
 .band {
 	padding: clamp(36px, 6vw, 88px) max(5vw, 16px);
+}
+/*
+ * Sections have no hard edges. A .wash rises out of the page colour into its
+ * --tone and sinks back; tones are all light, so dark text is safe throughout.
+ * .dusk and .dawn are empty strips that lead into and out of the darkest sage.
+ */
+.wash {
+	padding-bottom: clamp(90px, 11vw, 160px);
+	background: linear-gradient(
+		var(--paper),
+		color-mix(in srgb, var(--tone) 55%, var(--paper)) 70px,
+		var(--tone) 170px,
+		var(--tone) calc(100% - 200px),
+		color-mix(in srgb, var(--tone) 45%, var(--paper)) calc(100% - 80px),
+		var(--paper)
+	);
+}
+.dusk,
+.dawn {
+	height: clamp(150px, 18vw, 260px);
+	background: linear-gradient(
+		var(--turn, to bottom),
+		var(--paper),
+		color-mix(in srgb, var(--sage-200) 55%, var(--paper)) 18%,
+		var(--sage-200) 34%,
+		var(--sage-400) 54%,
+		var(--sage-600) 71%,
+		var(--sage-800) 88%,
+		var(--sage-900)
+	);
+}
+.dawn {
+	--turn: to top;
+}
+@media print {
+	.dusk,
+	.dawn {
+		display: none;
+	}
 }
 /* Content sits above the dot field in Field.svelte; band colours sit below it. */
 .inner {
