@@ -23,7 +23,7 @@
 			line: 'Pass the aux. Keep your phone.',
 			about:
 				'A shared music queue for parties. Guests scan a code, add songs from their own phones and see them on the TV. It began as a Human-Computer Interaction project at Georgia Tech with Onyeka and Chisom.',
-			url: 'https://passdaux.chxta.workers.dev',
+			url: 'https://passdaux-website.chxta.workers.dev',
 			steps: [
 				{ what: 'Research and prototype', when: 'Done', state: 'done' },
 				{ what: 'Spotify playback', when: 'Up next', state: 'now' },
