@@ -1,0 +1,150 @@
+:root {
+	color-scheme: light;
+	--ink: #062a2b;
+	--water: #0d4a4c;
+	--orange: #f47a2c;
+	--peach: #ffd9c0;
+	--lemon: #ffe36e;
+	--sky: #bfe3ee;
+	--rose: #f9b9b7;
+	--white: #fff;
+	--good: #0b6b4a;
+	--bad: #b3261e;
+	--sans: 'Overpass Variable', Overpass, 'Helvetica Neue', Arial, sans-serif;
+	--mono: 'Overpass Mono Variable', ui-monospace, Menlo, monospace;
+}
+* {
+	box-sizing: border-box;
+	min-width: 0;
+}
+html {
+	scroll-behavior: smooth;
+}
+body {
+	margin: 0;
+	background: var(--white);
+	color: var(--ink);
+	font: 17px/1.55 var(--sans);
+	overflow-x: clip;
+}
+.band {
+	padding: clamp(36px, 6vw, 88px) max(5vw, 16px);
+}
+/* Content sits above the dot field in Field.svelte; band colours sit below it. */
+.inner {
+	position: relative;
+	z-index: 1;
+	max-width: 1240px;
+	margin-inline: auto;
+}
+h1,
+h2,
+h3 {
+	font-weight: 800;
+	line-height: 1.05;
+	letter-spacing: -0.025em;
+	margin: 0 0 0.5em;
+	text-wrap: balance;
+}
+h1 {
+	font-size: clamp(34px, 5vw, 60px);
+}
+h2 {
+	font-size: clamp(28px, 3.6vw, 44px);
+}
+h3 {
+	font-size: 22px;
+	letter-spacing: -0.015em;
+}
+p {
+	margin: 0 0 1em;
+	max-width: 66ch;
+	text-wrap: pretty;
+}
+a {
+	color: inherit;
+	text-underline-offset: 0.2em;
+	text-decoration-thickness: 1.5px;
+}
+a:hover {
+	text-decoration-thickness: 3px;
+}
+:focus-visible {
+	outline: 3px solid var(--ink);
+	outline-offset: 3px;
+	box-shadow: 0 0 0 3px var(--white);
+}
+.mono {
+	font-family: var(--mono);
+	font-variant-numeric: tabular-nums;
+}
+button {
+	font: 700 17px/1.2 var(--sans);
+	color: inherit;
+	cursor: pointer;
+}
+button:disabled {
+	cursor: not-allowed;
+}
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 48px;
+	padding: 12px 20px 10px;
+	border: 2px solid var(--ink);
+	border-radius: 8px;
+	background: var(--ink);
+	color: var(--white);
+	font: 700 17px/1.2 var(--sans);
+	text-decoration: none;
+}
+.btn:hover:not(:disabled) {
+	background: var(--water);
+}
+.btn.alt {
+	background: var(--white);
+	color: var(--ink);
+}
+.btn.alt:hover:not(:disabled) {
+	background: var(--peach);
+}
+.btn:disabled {
+	opacity: 0.45;
+}
+.row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	align-items: center;
+}
+/* Shared parts of the games */
+.verdict {
+	font-size: 20px;
+	font-weight: 700;
+	line-height: 1.35;
+	margin: 0;
+}
+.panel {
+	background: var(--white);
+	border-radius: 12px;
+	padding: clamp(16px, 2.4vw, 28px);
+}
+.sr {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}

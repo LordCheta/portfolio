@@ -1,0 +1,142 @@
+<script lang="ts">
+	let { slug }: { slug: string } = $props();
+	const ink = '#062a2b';
+</script>
+
+<!-- One big, plain picture per game, meant to be cropped by its tile. -->
+<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+	{#if slug === 'union-bridge'}
+		<circle cx="160" cy="92" r="46" fill="#ffe36e" />
+		<path
+			d="M-10 130 Q50 110 90 20 Q160 220 230 20 Q270 110 330 130"
+			fill="none"
+			stroke={ink}
+			stroke-width="7"
+		/>
+		<path d="M82 14h16v186H82zM222 14h16v186h-16zM0 160h320v40H0z" fill={ink} />
+	{:else if slug === 'name-service'}
+		<path d="M60 60h180l44 50-44 50H60z" fill={ink} /><circle
+			cx="238"
+			cy="110"
+			r="11"
+			fill="#bfe3ee"
+		/>
+		<text x="82" y="126" font-size="46" font-weight="800" fill="#fff">.rsk</text>
+		<path d="M249 110 Q300 90 330 20" fill="none" stroke="#f47a2c" stroke-width="7" />
+	{:else if slug === 'hardware-wallet'}
+		<g transform="rotate(-10 160 110)"
+			><rect x="50" y="56" width="220" height="104" rx="24" fill={ink} /><rect
+				x="74"
+				y="78"
+				width="132"
+				height="60"
+				rx="6"
+				fill="#d9e8c8"
+			/><path d="M94 108l16 16 34-34" fill="none" stroke={ink} stroke-width="9" /><circle
+				cx="238"
+				cy="108"
+				r="14"
+				fill="#f47a2c"
+			/></g
+		>
+	{:else if slug === 'collective-dao'}
+		<path d="M50 110h220v100H50z" fill="#f47a2c" /><path
+			d="M160 110h110v100H160z"
+			fill="#d9601a"
+		/><path d="M36 96h248v24H36z" fill={ink} /><path d="M110 104h100v8H110z" fill="#fff" />
+		<g transform="rotate(-9 160 60)"
+			><path d="M122 14h78v92h-78z" fill="#fff" /><path
+				d="M140 52l16 18 28-34"
+				fill="none"
+				stroke="#0d4a4c"
+				stroke-width="9"
+			/></g
+		>
+	{:else if slug === 'remittance'}
+		<path
+			d="M0 156 Q160 -50 320 156"
+			fill="none"
+			stroke={ink}
+			stroke-width="6"
+			stroke-dasharray="4 14"
+			stroke-linecap="round"
+		/>
+		<g transform="rotate(8 170 62)"
+			><path d="M112 32h116v66H112z" fill="#fff" stroke={ink} stroke-width="6" /><path
+				d="M112 32l58 40 58-40"
+				fill="none"
+				stroke={ink}
+				stroke-width="6"
+			/></g
+		>
+		<circle cx="26" cy="158" r="20" fill="#f47a2c" /><circle
+			cx="294"
+			cy="158"
+			r="20"
+			fill="#0d4a4c"
+		/>
+	{:else if slug === 'identity'}
+		<rect x="46" y="44" width="228" height="140" rx="14" fill="#fff" /><path
+			d="M46 58a14 14 0 0 1 14-14h200a14 14 0 0 1 14 14v14H46z"
+			fill={ink}
+		/>
+		<circle cx="104" cy="112" r="21" fill="#8a4b2a" /><path
+			d="M66 184q2-44 38-44t38 44z"
+			fill="#f47a2c"
+		/><path d="M160 96h88v11h-88zM160 122h88v11h-88z" fill="#0d4a4c" /><path
+			d="M160 148h56v11h-56z"
+			fill="#b3261e"
+		/>
+	{:else if slug === 'microservices'}
+		{#each [[40, 90], [104, 140], [168, 60], [232, 112]] as [x, h] (x)}<path
+				d="M{x} {200 - h}h48v{h}h-48z"
+				fill={ink}
+			/><path d="M{x + 24} {200 - h}h24v{h}h-24z" fill="#0d4a4c" />{/each}
+		<path d="M20 66h280" stroke="#f47a2c" stroke-width="7" />
+	{:else if slug === 'lottery-board'}
+		<circle cx="160" cy="104" r="84" fill="#fff" stroke={ink} stroke-width="7" />
+		{#each [[124, 140, '#0d4a4c', 4], [172, 152, '#f47a2c', 6], [200, 112, '#0d4a4c', 2], [150, 100, '#f47a2c', 6], [118, 84, '#f47a2c', 6]] as [x, y, c, n], i (i)}<circle
+				cx={x}
+				cy={y}
+				r="24"
+				fill={String(c)}
+			/><text
+				{x}
+				y={Number(y) + 9}
+				text-anchor="middle"
+				font-size="25"
+				font-weight="800"
+				fill="#fff">{n}</text
+			>{/each}
+	{:else if slug === 'obiex'}
+		{#each [[50, 70, 60], [98, 50, 70], [146, 84, 54], [194, 40, 66], [242, 22, 74]] as [x, y, h], i (x)}<path
+				d="M{x + 14} {y - 18}v{h + 40}"
+				stroke="#fff"
+				stroke-width="5"
+			/><path d="M{x} {y}h28v{h}h-28z" fill={i === 2 ? '#f47a2c' : '#ffe36e'} />{/each}
+	{:else if slug === 'sportive360'}
+		<path d="M30 150h80v50H30zM210 126h80v74h-80z" fill="#0d4a4c" /><path
+			d="M110 90h100v110H110z"
+			fill={ink}
+		/><circle cx="160" cy="50" r="36" fill="#fff" stroke={ink} stroke-width="5" /><path
+			d="M160 34l16 11-6 19h-20l-6-19z"
+			fill={ink}
+		/>
+	{:else if slug === 'uptime-monitor'}
+		<path
+			d="M0 122h84l18-34 24 86 28-140 26 112 14-24h126"
+			fill="none"
+			stroke={ink}
+			stroke-width="9"
+			stroke-linejoin="round"
+		/><circle cx="154" cy="34" r="15" fill="#f47a2c" />
+	{/if}
+</svg>
+
+<style>
+	svg {
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
+</style>

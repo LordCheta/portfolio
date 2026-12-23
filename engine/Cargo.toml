@@ -1,0 +1,21 @@
+[package]
+name = "bridge-engine"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+sha2 = { version = "0.10", default-features = false }
+
+[profile.release]
+opt-level = "s"
+lto = true
+panic = "abort"
+strip = true
+
+# The tests check every possible lie, so let them run optimised.
+[profile.test]
+opt-level = 2
