@@ -137,8 +137,8 @@
 		grid-column: 1;
 		grid-row: 1;
 	}
-	/* Ekko stays in view beside the projects, if the window is tall enough for all of it. */
-	@media (min-width: 1001px) and (min-height: 740px) {
+	/* The side projects stay in view beside the games, if the window is tall enough for all of it. */
+	@media (min-width: 1001px) and (min-height: 1500px) {
 		#building {
 			position: sticky;
 			top: 84px;
