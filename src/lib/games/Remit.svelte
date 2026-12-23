@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Icon from '$lib/Icon.svelte';
 	import { LAYERS, bestRoute, payments, route } from './logic';
+	let { onwin }: { onwin?: () => void } = $props();
 	let seed = $state(1);
 	let round = $state(0);
 	let choice = $state<(number | null)[]>([null, null, null]);
@@ -14,7 +15,9 @@
 	const money = (n: number) => `$${n.toFixed(2)}`;
 	function send() {
 		sent = true;
-		if (got && !got.problems.length) clean++;
+		if (!got || got.problems.length) return;
+		clean++;
+		if (round === 2) onwin?.();
 	}
 	function next() {
 		sent = false;

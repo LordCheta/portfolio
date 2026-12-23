@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { flip } from 'svelte/animate';
 	import { RIVALS, fixtures, points, type Score, type Team } from './logic';
+	let { onwin }: { onwin?: () => void } = $props();
 	let seed = $state(1);
 	let at = $state(0);
 	let guess = $state<Score>([1, 1]);
@@ -22,6 +23,7 @@
 		f.rivals.forEach((r, i) => (totals[i] += points(r, f.result)));
 		totals[RIVALS.length] += points(guess, f.result);
 		played = true;
+		if (finished && totals[RIVALS.length] === top) onwin?.();
 	}
 	function next() {
 		if (finished) {

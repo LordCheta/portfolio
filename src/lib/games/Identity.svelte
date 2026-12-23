@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Icon from '$lib/Icon.svelte';
 	import { FIELDS, applicants, type Field } from './logic';
+	let { onwin }: { onwin?: () => void } = $props();
 	let seed = $state(1);
 	let at = $state(0);
 	let good = $state(0);
@@ -27,6 +28,7 @@
 	function next() {
 		said = null;
 		at++;
+		if (at === list.length && good === list.length) onwin?.();
 	}
 	function again() {
 		seed++;

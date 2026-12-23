@@ -12,6 +12,7 @@
 		"preview": "vite preview",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"format": "prettier --write .",
+		"cards": "vite build && node scripts/share-cards.mjs",
 		"engine": "sh scripts/build-engine.sh",
 		"test": "vitest run",
 		"deploy": "npm run build && wrangler deploy",

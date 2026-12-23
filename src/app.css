@@ -101,6 +101,10 @@ body {
 }
 .dawn {
 	--turn: to top;
+	margin-top: -1px; /* these overlaps stop a hairline showing at the join */
+}
+.dusk {
+	margin-bottom: -1px;
 }
 @media print {
 	.dusk,
@@ -227,4 +231,11 @@ button:disabled {
 		transition-duration: 0.01ms !important;
 		scroll-behavior: auto !important;
 	}
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation-duration: 0.22s;
+}
+::view-transition-group(*) {
+	animation-duration: 0.35s;
 }

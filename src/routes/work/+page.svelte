@@ -23,7 +23,7 @@
 </section>
 
 {#each projects as p (p.slug)}
-	<article class="band">
+	<article class="band" id={p.slug}>
 		<div class="inner">
 			<a
 				class="pic"

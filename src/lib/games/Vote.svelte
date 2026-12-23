@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Icon from '$lib/Icon.svelte';
 	import { ballot, bestBallot, tally } from './logic';
+	let { onwin }: { onwin?: () => void } = $props();
 	let seed = $state(1);
 	let chosen = $state<number[]>([]);
 	let open = $state(false);
@@ -10,6 +11,10 @@
 	const toggle = (i: number) =>
 		(chosen = chosen.includes(i) ? chosen.filter((c) => c !== i) : [...chosen, i]);
 	const best = $derived(bestBallot(b));
+	function close() {
+		open = true;
+		if (t.passed) onwin?.();
+	}
 	function again(fresh: boolean) {
 		if (fresh) seed++;
 		chosen = [];
@@ -67,9 +72,7 @@
 				>
 			</div>
 		{:else}
-			<button class="btn" disabled={!chosen.length} onclick={() => (open = true)}
-				>Close the vote</button
-			>
+			<button class="btn" disabled={!chosen.length} onclick={close}>Close the vote</button>
 		{/if}
 	</div>
 </div>

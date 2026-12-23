@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Icon from '$lib/Icon.svelte';
 	import { CHECKS, alerts, day } from './logic';
+	let { onwin }: { onwin?: () => void } = $props();
 	let seed = $state(1);
 	let timeout = $state(400);
 	let misses = $state(1);
@@ -10,6 +11,10 @@
 	const perfect = $derived(a.caught === 3 && a.falseAlarms === 0 && a.delay <= 3);
 	const y = (ms: number) => 200 - Math.min(ms, 3000) / 15.8;
 	const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
+	function run() {
+		ran = true;
+		if (perfect) onwin?.();
+	}
 	function tomorrow() {
 		seed++;
 		ran = false;
@@ -103,7 +108,7 @@
 			</p>
 		{/if}
 		<div class="row">
-			<button class="btn" disabled={ran} onclick={() => (ran = true)}>Run the day</button>
+			<button class="btn" disabled={ran} onclick={run}>Run the day</button>
 			{#if ran && perfect}<button class="btn alt" onclick={tomorrow}
 					><Icon name="again" /> Try the same settings tomorrow</button
 				>{/if}

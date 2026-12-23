@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Icon from '$lib/Icon.svelte';
 	import { exchange, fill, nextMatch, type Incoming, type Order } from './logic';
+	let { onwin }: { onwin?: () => void } = $props();
 	let seed = $state(1);
 	let book = $state.raw<Order[]>(exchange(1).book);
 	let queue = $state.raw<Incoming[]>(exchange(1).incoming);
@@ -14,6 +15,7 @@
 	function advance() {
 		at++;
 		if (at < queue.length) current = queue[at];
+		else if (!mistakes) onwin?.();
 	}
 	function take(o: Order) {
 		const right = nextMatch(book, current);

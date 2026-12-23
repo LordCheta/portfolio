@@ -2,6 +2,7 @@
 	import Icon from '$lib/Icon.svelte';
 	import { onMount, tick } from 'svelte';
 	import BridgeScene, { type Scene } from './BridgeScene.svelte';
+	import { solved } from '$lib/solved.svelte';
 	import { loadEngine, type Engine, type LastStep, type Round } from '$lib/bridge';
 
 	let { children }: { children?: import('svelte').Snippet } = $props();
@@ -92,6 +93,8 @@
 
 	async function go(next: Phase) {
 		phase = next;
+		// Both endings teach the point, so either one counts.
+		if (next === 'caught' || next === 'stolen') solved.add('union-bridge');
 		await tick();
 		water.querySelector<HTMLElement>('[data-focus]')?.focus({ preventScroll: true });
 	}
@@ -253,7 +256,7 @@
 					</div>
 					<div class="row">
 						<button class="btn sun" onclick={reset}><Icon name="again" /> Try another way</button>
-						<a class="btn ghost" href="#games">Play the other games</a>
+						<a class="btn ghost" href="/#games">Play the other games</a>
 					</div>
 				</div>
 			{:else if phase === 'stolen'}
@@ -269,7 +272,7 @@
 					</div>
 					<div class="row">
 						<button class="btn sun" onclick={reset}>Leave one honest</button>
-						<a class="btn ghost" href="#games">Play the other games</a>
+						<a class="btn ghost" href="/#games">Play the other games</a>
 					</div>
 				</div>
 			{/if}

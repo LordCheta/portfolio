@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { onDestroy } from 'svelte';
 	import { PER_REPLICA, REPLICAS, SERVICES, TICKS, serve, traffic } from './logic';
+	let { onwin }: { onwin?: () => void } = $props();
 	let seed = $state(1);
 	let t = $state(0);
 	let replicas = $state([3, 3, 3, 3]);
@@ -29,6 +30,7 @@
 			if (t >= TICKS) {
 				clearInterval(timer);
 				timer = undefined;
+				if (rate >= 99.9) onwin?.();
 			}
 		}, 500);
 	}

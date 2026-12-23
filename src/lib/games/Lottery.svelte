@@ -3,6 +3,7 @@
 	import { AUDITS, BALLS, DRAWS, lottery } from './logic';
 	const NAMES = ['Golden Wheel', 'Lucky Six', 'Star Draw', 'Big Bola'];
 	const empty = () => NAMES.map(() => Array<number>(BALLS).fill(0));
+	let { onwin }: { onwin?: () => void } = $props();
 	let seed = $state(1);
 	let seen = $state(empty());
 	let left = $state(AUDITS);
@@ -13,6 +14,10 @@
 		if (!left) return;
 		left--;
 		for (let i = 0; i < DRAWS; i++) seen[m][game.draw(m)]++;
+	}
+	function accuse(m: number) {
+		accused = m;
+		if (m === game.rigged) onwin?.();
 	}
 	function again() {
 		seed++;
@@ -45,9 +50,7 @@
 					<button class="btn alt" disabled={!left || accused !== null} onclick={() => audit(m)}
 						>Audit</button
 					>
-					<button class="btn" disabled={accused !== null} onclick={() => (accused = m)}
-						>Suspend</button
-					>
+					<button class="btn" disabled={accused !== null} onclick={() => accuse(m)}>Suspend</button>
 				</div>
 			</div>
 		{/each}

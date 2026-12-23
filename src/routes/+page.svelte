@@ -4,15 +4,32 @@
 	import Bridge from '$lib/games/Bridge.svelte';
 	import Head from '$lib/Head.svelte';
 	import Pic from '$lib/Pic.svelte';
+	import Lights from '$lib/Lights.svelte';
+	import Results from '$lib/Results.svelte';
+	import { solved } from '$lib/solved.svelte';
+	import { site } from '$lib/site';
 	import Needs from '$lib/Needs.svelte';
 	import { projects } from '$lib/projects';
 	const rest = projects.slice(1);
+	// Tells search engines whose site this is.
+	const person = JSON.stringify({
+		'@context': 'https://schema.org',
+		'@type': 'Person',
+		name: site.name,
+		url: site.url,
+		jobTitle: 'Backend and protocol engineer',
+		sameAs: [site.github, site.linkedin]
+	});
 </script>
 
 <Head
 	title="Chinaechetam Maduabuchi, backend and protocol engineer"
 	description="Backend and protocol engineer. Every project on my CV is a small game you can play, with the evidence next to it."
 />
+
+<svelte:head>
+	{@html `<script type="application/ld+json">${person}</` + `script>`}
+</svelte:head>
 
 <Bridge>
 	<h1>Chinaechetam Maduabuchi</h1>
@@ -22,6 +39,10 @@
 	</p>
 </Bridge>
 
+<section id="results" class="band">
+	<div class="inner"><Results /></div>
+</section>
+
 <div class="band projects">
 	<div class="inner">
 		<!-- First in the page so phones show it before ten projects; on the right when there's room. -->
@@ -29,14 +50,30 @@
 		<section id="games">
 			<h2>Every project on my CV is a game</h2>
 			<p>Each one takes about a minute and teaches the real problem behind the work.</p>
+			{#if solved.count}
+				<div class="row progress">
+					<Lights />
+					<p>
+						{#if solved.count === projects.length}
+							You’ve solved all {projects.length}. <a href="#contact">Tell me what you thought</a>.
+						{:else}You’ve solved {solved.count} of {projects.length}.{/if}
+						<button onclick={() => solved.clear()}>Start over</button>
+					</p>
+				</div>
+			{/if}
 			<div class="tiles">
 				{#each rest as p (p.slug)}
 					<a href="/play/{p.slug}">
-						<div class="pic"><Pic slug={p.slug} whole /></div>
+						<div class="pic" style:view-transition-name="pic-{p.slug}">
+							<Pic slug={p.slug} whole />
+						</div>
 						<div>
 							<h3>{p.game}</h3>
 							<p>{p.hook}</p>
-							<small>{p.project}</small>
+							<div class="tags">
+								<small>{p.project}</small>
+								{#if solved.has(p.slug)}<small class="done"><Icon name="yes" /> Solved</small>{/if}
+							</div>
 						</div>
 					</a>
 				{/each}
@@ -119,6 +156,33 @@
 			grid-column: 1;
 			grid-row: auto;
 		}
+	}
+	.progress {
+		margin-top: 20px;
+		gap: 10px 20px;
+	}
+	.progress p {
+		font-weight: 600;
+	}
+	.progress button {
+		border: 0;
+		background: none;
+		padding: 10px 6px;
+		font-weight: 500;
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+	.tags {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 4px 10px;
+	}
+	.done {
+		padding: 1px 9px;
+		border-radius: 6px;
+		background: var(--sage-800);
+		color: var(--white);
 	}
 	.tiles {
 		display: grid;

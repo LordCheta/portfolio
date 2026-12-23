@@ -4,6 +4,8 @@
 	import Evidence from '$lib/Evidence.svelte';
 	import Messages from '$lib/Messages.svelte';
 	import Head from '$lib/Head.svelte';
+	import Won from '$lib/Won.svelte';
+	import { solved } from '$lib/solved.svelte';
 	import Pic from '$lib/Pic.svelte';
 	import Bridge from '$lib/games/Bridge.svelte';
 	import Exchange from '$lib/games/Exchange.svelte';
@@ -17,7 +19,7 @@
 	import Vote from '$lib/games/Vote.svelte';
 	import Wallet from '$lib/games/Wallet.svelte';
 
-	const games: Record<string, Component> = {
+	const games: Record<string, Component<{ onwin?: () => void }>> = {
 		'name-service': Names,
 		'hardware-wallet': Wallet,
 		'collective-dao': Vote,
@@ -32,9 +34,19 @@
 	let { data } = $props();
 	const p = $derived(data.project);
 	const Game = $derived(games[p.slug]);
+	/** The game solved during this visit to the page. */
+	let won = $state('');
+	function win() {
+		solved.add(p.slug);
+		won = p.slug;
+	}
 </script>
 
-<Head title="{p.game}: {p.project}" description="{p.hook} A small game about {p.project}." />
+<Head
+	title="{p.game}: {p.project}"
+	description="{p.hook} A small game about {p.project}."
+	card={p.slug}
+/>
 
 {#if p.slug === 'union-bridge'}
 	<Bridge>
@@ -49,10 +61,13 @@
 					<h1>{p.game}</h1>
 					<p class="hook">{p.hook}</p>
 				</div>
-				<div class="pic"><Pic slug={p.slug} /></div>
+				<div class="pic" style:view-transition-name="pic-{p.slug}"><Pic slug={p.slug} /></div>
 			</div>
 			<div class="game">
-				{#key p.slug}<Game />{/key}
+				{#key p.slug}<Game onwin={win} />{/key}
+				<div aria-live="polite">
+					{#if won === p.slug}<Won {p} />{/if}
+				</div>
 			</div>
 		</div>
 	</section>
@@ -64,7 +79,7 @@
 	</section>
 {/if}
 
-<section class="band">
+<section class="band" id="real">
 	<div class="inner about">
 		<div>
 			<h2>The real project: {p.project}</h2>

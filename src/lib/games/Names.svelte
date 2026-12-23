@@ -3,6 +3,7 @@
 	import { onDestroy } from 'svelte';
 	import { MIN_AGE, cleanName, revealName, type NameEnd, type NameMove } from './logic';
 
+	let { onwin }: { onwin?: () => void } = $props();
 	let raw = $state('');
 	let move = $state<NameMove | null>(null);
 	let age = $state(0);
@@ -28,6 +29,7 @@
 	function reveal() {
 		clearInterval(timer);
 		end = revealName(move!, age);
+		if (end === 'won') onwin?.();
 	}
 	function again() {
 		clearInterval(timer);

@@ -99,6 +99,7 @@
 		position: sticky;
 		top: 0;
 		z-index: 5;
+		view-transition-name: header; /* holds still while pages change */
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
