@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Building from '$lib/Building.svelte';
 	import Icon from '$lib/Icon.svelte';
 	import Bridge from '$lib/games/Bridge.svelte';
 	import Head from '$lib/Head.svelte';
@@ -40,6 +41,10 @@
 			</a>
 		{/each}
 	</div>
+</section>
+
+<section id="building" class="band wash">
+	<div class="inner"><Building /></div>
 </section>
 
 <section id="facts" class="band">
@@ -145,6 +150,9 @@
 		font-size: 15px;
 		font-weight: 600;
 		margin-top: auto;
+	}
+	#building {
+		--tone: var(--coral-100);
 	}
 	.more {
 		margin: 36px 0 0;
