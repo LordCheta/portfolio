@@ -24,8 +24,8 @@
 
 <div class="panel">
 	<p>
-		Choose who to talk to. Anyone you talk to votes for the proposal.
-		<b>{b.hours - t.hours} of {b.hours} hours left.</b>
+		Select the holders to contact. Each holder that you contact votes for the proposal.
+		<b>{b.hours - t.hours} of {b.hours} hours remain.</b>
 	</p>
 	<div class="people">
 		{#each b.holders as h, i (h.name)}
@@ -43,32 +43,32 @@
 	<div
 		class="bar"
 		role="img"
-		aria-label="{t.votesFor} for, {b.against} against, {b.quorum} needed in total"
+		aria-label="{t.votesFor} for, {b.against} against, {b.quorum} necessary in total"
 	>
 		<i class="for" style:width="{(t.votesFor / max) * 100}%"></i>
 		<i class="against" style:width="{(b.against / max) * 100}%"></i>
 		<u style:left="{(b.quorum / max) * 100}%"></u>
 	</div>
 	<p>
-		<b>{t.votesFor} for</b>, {b.against} against. That’s {t.cast} of the {b.quorum} votes needed for the
-		result to count.
+		<b>{t.votesFor} for</b>, {b.against} against. The total is {t.cast} votes. The minimum total is {b.quorum}
+		votes.
 	</p>
 	<div aria-live="polite">
 		{#if open}
 			<p class="verdict">
-				{#if t.passed}Passed, with {b.hours - t.hours}
-					{b.hours - t.hours === 1 ? 'hour' : 'hours'} to spare.
-				{:else if !t.quorate}Not enough votes, so it doesn’t count. It could be done: {best
-						.map((i) => b.holders[i].name)
-						.join(', ')}.
-				{:else}Rejected. More votes against than for.{/if}
+				{#if t.passed}The proposal passed. {b.hours === t.hours
+						? 'You used all the hours.'
+						: `Hours that remain: ${b.hours - t.hours}.`}
+				{:else if !t.quorate}The total number of votes is too small, so the result is not valid. One
+					solution is: {best.map((i) => b.holders[i].name).join(', ')}.
+				{:else}The proposal did not pass. There were not sufficient votes for it.{/if}
 			</p>
 			<div class="row">
 				{#if !t.passed}<button class="btn" onclick={() => again(false)}
 						><Icon name="again" /> Try again</button
 					>{/if}
 				<button class="btn alt" onclick={() => again(true)}
-					><Icon name="again" /> New proposal</button
+					><Icon name="again" /> Get a new proposal</button
 				>
 			</div>
 		{:else}
@@ -89,7 +89,6 @@
 		text-align: left;
 		padding: 12px 14px;
 		border: 2px solid var(--sage-600);
-		border-radius: 8px;
 		background: var(--white);
 		font-weight: 500;
 	}

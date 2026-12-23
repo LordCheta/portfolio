@@ -9,15 +9,15 @@
 
 <Head
 	title="Work and evidence: Chinaechetam Maduabuchi"
-	description="What I say I did, next to the public evidence for it, or a plain note that there isn’t any."
+	description="A list of my work, with the public evidence for each project."
 />
 
-<section class="band wash top">
+<section class="band top">
 	<div class="inner">
-		<h1>Don’t trust my CV. Check it.</h1>
+		<h1>Verify my CV</h1>
 		<p>
-			Here’s what I say I did, next to the evidence. Where the work was private, I say so. The
-			public links go straight to GitHub, so you can read the code yourself.
+			This page shows my work and the evidence for it. If the work is private, the page tells you.
+			The public links go to GitHub, where you can read the code.
 		</p>
 	</div>
 </section>
@@ -25,12 +25,7 @@
 {#each projects as p (p.slug)}
 	<article class="band" id={p.slug}>
 		<div class="inner">
-			<a
-				class="pic"
-				href="/play/{p.slug}"
-				tabindex="-1"
-				aria-hidden="true"
-				style:background="var(--tone-{p.tone})"><Pic slug={p.slug} /></a
+			<a class="pic" href="/play/{p.slug}" tabindex="-1" aria-hidden="true"><Pic slug={p.slug} /></a
 			>
 			<div>
 				<h2>{p.project}</h2>
@@ -49,45 +44,43 @@
 <section class="band more">
 	<div class="inner">
 		<div>
-			<h2>Also worth knowing</h2>
+			<h2>More work</h2>
 			<h3>RIF Rollup</h3>
 			<p>
-				This one isn’t on my CV: a wallet, SDK and component library for a Rootstock rollup. You can
-				read <a href={listUrl('rsksmart/rif-rollup-wallet')}>my merged work on the wallet</a>.
+				This project is not on my CV. It is a wallet, an SDK and a component library for a Rootstock
+				rollup. You can read <a href={listUrl('rsksmart/rif-rollup-wallet')}
+					>my merged work on the wallet</a
+				>.
 			</p>
 		</div>
 		<div>
 			<h3 id="teaching">Teaching</h3>
 			<p>
-				At Youverify I designed and led an intern-to-hire pilot. 80% of the trainees became
-				full-time hires, and the programme carried on after I left. There’s no public record, so ask
-				me about it.
+				At Youverify, I designed and led a pilot program that trained interns. 80% of the trainees
+				became full-time employees. The program continued after I left. There is no public record,
+				but you can ask me about it.
 			</p>
 			<h3>This website</h3>
 			<p>
-				It’s built with SvelteKit. The bridge game’s engine is Rust compiled to WebAssembly, and its
-				tests try all 4,096 places a cheat could hide.
+				I built this website with SvelteKit. The engine of the bridge game is Rust, compiled to
+				WebAssembly. Its tests examine all 4,096 positions where a false step can be.
 			</p>
 		</div>
 	</div>
 </section>
 
 <style>
-	.top {
-		--tone: var(--sage-200);
-	}
 	.top p {
 		font-size: 20px;
 		font-weight: 500;
 		margin: 0;
 	}
 	article {
-		padding-block: 52px;
-	}
-	article:nth-of-type(even) {
-		background: linear-gradient(transparent, var(--white) 30%, var(--white) 70%, transparent);
+		padding-block: 0 48px;
 	}
 	article .inner {
+		border-top: 1.5px solid var(--deep);
+		padding-top: 28px;
 		display: grid;
 		grid-template-columns: 240px minmax(0, 1.2fr) minmax(0, 1fr);
 		gap: 24px 44px;
@@ -102,9 +95,7 @@
 		margin-bottom: 8px;
 	}
 	.pic {
-		height: 170px;
-		overflow: hidden;
-		border-radius: 8px;
+		height: 140px;
 	}
 	.more .inner {
 		display: grid;

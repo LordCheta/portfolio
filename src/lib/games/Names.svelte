@@ -40,7 +40,7 @@
 
 <div class="panel">
 	{#if !move}
-		<label for="wanted">The name you want</label>
+		<label for="wanted">The name to register</label>
 		<div class="field">
 			<input
 				id="wanted"
@@ -53,12 +53,14 @@
 			/>
 			<span>.rsk</span>
 		</div>
-		<p>The bot reads every message you send, and pays more to go first. What do you send?</p>
+		<p>
+			The bot reads each message that you send. It pays a higher fee so that its message goes first.
+			Select the message to send.
+		</p>
 		<div class="row">
 			<button class="btn alt" onclick={() => play('open')}>“Register {name}.rsk”</button>
-			<button class="btn alt" onclick={() => play('bare')}>A fingerprint of the name</button>
-			<button class="btn alt" onclick={() => play('secret')}
-				>A fingerprint of the name plus a secret</button
+			<button class="btn alt" onclick={() => play('bare')}>A hash of the name</button>
+			<button class="btn alt" onclick={() => play('secret')}>A hash of the name and a secret</button
 			>
 		</div>
 	{:else}
@@ -70,31 +72,34 @@
 			<div
 				class="blocks"
 				role="img"
-				aria-label="{age} blocks since your commitment, {MIN_AGE} needed"
+				aria-label="{age} blocks after your message, {MIN_AGE} necessary"
 			>
 				{#each { length: MIN_AGE + 3 } as _, i (i)}
 					<i class={{ done: i < age, need: i === MIN_AGE - 1 }}></i>
 				{/each}
 			</div>
-			<p>{age} of {MIN_AGE} blocks. Reveal too soon and the bot has time to copy you.</p>
+			<p>
+				{age} of {MIN_AGE} blocks are complete. If you show the name too early, the bot has time to copy
+				it.
+			</p>
 		{/if}
 		{#if !end}
-			<button class="btn" onclick={reveal}>Reveal the name</button>
+			<button class="btn" onclick={reveal}>Show the name</button>
 		{:else}
 			<div role="status">
 				<p class="verdict">
-					{#if end === 'won'}{name}.rsk is yours. By the time the bot learned the name, its own
-						five-block wait had only just begun.
-					{:else if end === 'front-run'}The bot copied your message, paid a higher fee and owns
-						{name}.rsk.
-					{:else if end === 'guessed'}The bot fingerprints every likely name in advance. Yours
-						matched, so it knew at once.
-					{:else}Rejected: your commitment was only {age}
-						{age === 1 ? 'block' : 'blocks'} old. Now the name is public, and the bot is racing you.{/if}
+					{#if end === 'won'}You registered {name}.rsk. The bot saw the name too late, because it
+						must also wait for five blocks.
+					{:else if end === 'front-run'}The bot copied your message and paid a higher fee. The bot
+						registered {name}.rsk.
+					{:else if end === 'guessed'}The bot keeps a list of hashes for usual names. Your hash was
+						in the list, so the bot found the name immediately.
+					{:else}The network rejected the request. The age of your hash was only {age}
+						{age === 1 ? 'block' : 'blocks'}. The name is now public, and the bot can register it.{/if}
 				</p>
 			</div>
 			<button class="btn" onclick={again}
-				><Icon name="again" /> {end === 'won' ? 'Play again' : 'Try another way'}</button
+				><Icon name="again" /> {end === 'won' ? 'Play again' : 'Try a different message'}</button
 			>
 		{/if}
 	{/if}
@@ -138,7 +143,6 @@
 	i {
 		flex: 1;
 		height: 40px;
-		border-radius: 4px;
 		background: var(--sage-200);
 	}
 	i.done {

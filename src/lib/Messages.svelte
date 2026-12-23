@@ -4,85 +4,100 @@
 	type Msg = { side: 'btc' | 'rsk'; out: boolean; name: string; means: string };
 	const flows: { tab: string; intro: string; steps: Msg[] }[] = [
 		{
-			tab: 'Bitcoin goes in',
+			tab: 'Deposit',
 			intro: 'A deposit on Bitcoin becomes rBTC on Rootstock.',
 			steps: [
 				{
 					side: 'btc',
 					out: false,
 					name: 'PeginTransactionFound',
-					means: 'Someone has made a deposit on Bitcoin.'
+					means: 'A user made a deposit on Bitcoin.'
 				},
-				{ side: 'btc', out: false, name: 'SPVProof', means: 'Here’s proof that it’s in a block.' },
+				{
+					side: 'btc',
+					out: false,
+					name: 'SPVProof',
+					means: 'This proof shows that the deposit is in a block.'
+				},
 				{
 					side: 'rsk',
 					out: true,
 					name: 'request_pegin',
-					means: 'Rootstock, please check this proof.'
+					means: 'The client asks Rootstock to examine the proof.'
 				},
 				{
 					side: 'rsk',
 					out: false,
 					name: 'PeginRequested',
-					means: 'Checked. The bridge now recognises it.'
+					means: 'Rootstock accepted the proof.'
 				},
 				{
 					side: 'btc',
 					out: true,
 					name: 'ACCEPT_PEGIN_TX',
-					means: 'All the operators sign, and the bitcoin is locked.'
+					means: 'All the operators sign, and this locks the bitcoin.'
 				},
-				{ side: 'rsk', out: true, name: 'accept_pegin', means: 'Here’s proof that it’s locked.' },
-				{ side: 'rsk', out: false, name: 'PeginAccepted', means: 'Done. The deposit is accepted.' }
+				{
+					side: 'rsk',
+					out: true,
+					name: 'accept_pegin',
+					means: 'This proof shows that the bitcoin is locked.'
+				},
+				{ side: 'rsk', out: false, name: 'PeginAccepted', means: 'The deposit is complete.' }
 			]
 		},
 		{
-			tab: 'Bitcoin comes out',
-			intro: 'The usual way back, when every operator signs in time.',
+			tab: 'Withdrawal',
+			intro: 'This is the usual withdrawal. All the operators sign before the time limit.',
 			steps: [
 				{
 					side: 'rsk',
 					out: false,
 					name: 'PegoutRequested',
-					means: 'A user wants their bitcoin back.'
+					means: 'A user requests a withdrawal.'
 				},
-				{ side: 'btc', out: true, name: 'pegout_request', means: 'Prepare a payment to them.' },
+				{
+					side: 'btc',
+					out: true,
+					name: 'pegout_request',
+					means: 'The client prepares a payment to the user.'
+				},
 				{
 					side: 'rsk',
 					out: false,
 					name: 'AllSignaturesReady',
-					means: 'Every operator has signed.'
+					means: 'All the operators signed.'
 				},
 				{
 					side: 'btc',
 					out: true,
 					name: 'USER_TAKE_TX',
-					means: 'Pay the user straight from the locked bitcoin.'
+					means: 'This transaction pays the user from the locked bitcoin.'
 				},
 				{
 					side: 'rsk',
 					out: true,
 					name: 'register_pegout',
-					means: 'Here’s proof that they were paid.'
+					means: 'This proof shows that the user received the payment.'
 				},
-				{ side: 'rsk', out: false, name: 'PegoutRegistered', means: 'Done. The books match again.' }
+				{ side: 'rsk', out: false, name: 'PegoutRegistered', means: 'The withdrawal is complete.' }
 			]
 		},
 		{
-			tab: 'Someone stalls',
-			intro: 'The signatures don’t arrive in time, so one operator steps in.',
+			tab: 'Late signatures',
+			intro: 'The signatures do not arrive before the time limit, so one operator pays the user.',
 			steps: [
 				{
 					side: 'rsk',
 					out: true,
 					name: 'trigger_operator_take',
-					means: 'Time’s up. Pick an operator to pay the user.'
+					means: 'The time limit is past. Rootstock must select an operator to pay the user.'
 				},
 				{
 					side: 'rsk',
 					out: false,
 					name: 'OperatorTakeTriggered',
-					means: 'This operator has been chosen.'
+					means: 'Rootstock selected an operator.'
 				},
 				{
 					side: 'btc',
@@ -94,19 +109,19 @@
 					side: 'rsk',
 					out: true,
 					name: 'register_advance_funds',
-					means: 'Here’s proof that they paid.'
+					means: 'This proof shows that the operator paid.'
 				},
 				{
 					side: 'btc',
 					out: false,
 					name: 'ReimbursementKickoff',
-					means: 'The operator asks to be paid back. This is when others can object.'
+					means: 'The operator requests a refund. The other operators can object at this time.'
 				},
 				{
 					side: 'rsk',
 					out: true,
 					name: 'register_operator_take',
-					means: 'Nobody objected, and the operator was repaid.'
+					means: 'No operator objected, and the operator received the refund.'
 				}
 			]
 		}
@@ -117,12 +132,12 @@
 	const flow = $derived(flows[tab]);
 </script>
 
-<h2>What the client does all day</h2>
+<h2>The work of the client</h2>
 <p>
-	Every operator runs a copy. It sits between the two chains, listening to both and telling each one
-	what happened on the other. These are its real message names.
+	Each operator runs a copy of the client. The client monitors the two chains and tells each chain
+	about events on the other. The table shows the real names of the messages.
 </p>
-<div class="tabs" role="group" aria-label="Pick a flow">
+<div class="tabs" role="group" aria-label="Select a procedure">
 	{#each flows as f, i (f.tab)}
 		<button aria-pressed={tab === i} onclick={() => (tab = i)}>{f.tab}</button>
 	{/each}
@@ -140,7 +155,7 @@
 					<span class={['wire', { out: s.out }]} aria-hidden="true"><i></i></span>
 					<div>
 						<span class="sr">
-							{s.out ? 'The client tells' : 'The client hears from'}
+							{s.out ? 'The client tells' : 'The client gets a message from'}
 							{s.side === 'btc' ? 'Bitcoin and BitVMX' : 'Rootstock'}:
 						</span>
 						<b class="mono"
@@ -165,7 +180,6 @@
 		min-height: 46px;
 		padding: 10px 18px 8px;
 		border: 2px solid var(--ink);
-		border-radius: 8px;
 		background: var(--white);
 	}
 	.tabs button[aria-pressed='true'] {
@@ -178,7 +192,6 @@
 	.lanes {
 		position: relative;
 		background: linear-gradient(90deg, var(--amber-100) 50%, var(--sky-100) 50%);
-		border-radius: 12px;
 		overflow: hidden;
 		padding: 18px clamp(12px, 2.5vw, 32px) 24px;
 	}
@@ -201,7 +214,6 @@
 		background: var(--ink);
 		color: var(--white);
 		padding: 8px 14px 6px;
-		border-radius: 6px;
 	}
 	.heads b:last-child {
 		text-align: right;

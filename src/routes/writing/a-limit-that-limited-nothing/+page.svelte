@@ -14,83 +14,87 @@
 
 <StoryPage
 	slug="a-limit-that-limited-nothing"
-	description="A gas cap for blockchain retries that was set higher than the chain itself allows, and the review that caught it."
+	description="A gas limit for blockchain retries was higher than the limit of the network. This report shows how a review found the error."
 >
 	<p>
-		The Union Bridge client sends transactions to Rootstock, a blockchain linked to Bitcoin. Every
-		transaction carries a gas limit: the most work the network may do before it gives up. Set it too
-		low and the transaction runs out of gas and fails. You still pay for the attempt.
+		The Union Bridge client sends transactions to Rootstock, a blockchain that is connected to
+		Bitcoin. Each transaction has a gas limit. This is the maximum work that the network does for
+		the transaction. If the limit is too low, the transaction fails, and you still pay for it.
 	</p>
 	<p>
-		So our client left some room. It took the network’s estimate and added 20%. If the transaction
-		still ran out, it tried again with 10% more.
+		Thus, our client added a margin. It added 20% to the estimate from the network. If the
+		transaction still used all its gas, the client tried again with 10% more.
 	</p>
 	<p>
-		That code already worked when I picked it up in September 2025. But it had no tests, it set no
-		time limits of its own, and nothing said how high the limit was allowed to climb.
+		This code operated correctly when I started work on it in September 2025. But it had no tests
+		and no time limits of its own. It also had no maximum for the gas limit.
 	</p>
 
-	<h2>When is it worth trying again?</h2>
+	<h2>When is a retry useful?</h2>
 	<p>
-		More gas only helps if gas was the problem. If a contract turned the request down for another
-		reason, paying to ask again gets you the same answer.
+		More gas is useful only if gas was the problem. If a contract rejected the request for a
+		different reason, a retry costs money and gives the same result.
 	</p>
 	<p>
-		A failed transaction’s receipt doesn’t say why it failed. It does say how much gas was used, so
-		the client makes an educated guess. If a failed transaction used at least 95% of its limit, it
-		probably ran out:
+		The receipt of a failed transaction does not show the cause. But it shows the quantity of gas
+		that the transaction used. If a failed transaction used 95% or more of its limit, gas was
+		probably the cause:
 	</p>
 	<pre><code>{detect}</code></pre>
 	<p>
-		I kept that rule and tested its edges: exactly on the 5% line, just either side of it, and
-		transactions that used all their gas but succeeded.
+		I kept this rule and added tests for its limits. The tests include values at the 5% margin and
+		on each side of it. They also include transactions that used all their gas and did not fail.
 	</p>
 
-	<h2>What I added</h2>
+	<h2>My changes</h2>
 	<p>
-		The longest waits got time limits: 30 seconds for the estimate, a minute to send and two minutes
-		for the receipt. And I added a cap, so that retries couldn’t keep raising the limit unchecked:
+		I added time limits to the longest waits: 30 seconds for the estimate, one minute to send, and
+		two minutes for the receipt. I also added a maximum, so that the retries could not increase the
+		gas limit too much:
 	</p>
 	<pre><code>{mine}</code></pre>
 	<p>
-		Thirty million looked sensible to me. It was in line with Ethereum, and I explained my reasons
-		when a teammate asked where the number came from.
+		I thought that thirty million was a good value, because it agreed with Ethereum. A teammate
+		asked about the source of the number, and I explained my reasons.
 	</p>
 
-	<h2>What the reviewer saw</h2>
+	<h2>What the reviewer found</h2>
 	<p>
-		Another teammate pointed out that a whole Rootstock block held only 6.8 million gas at the time.
-		My cap was more than four times that. The network would run out of room long before my safety
-		check noticed anything.
+		A different teammate told me that a full Rootstock block had a limit of only 6.8 million gas at
+		that time. My maximum was more than four times larger. Thus, a transaction became too large for
+		the network before my check had an effect.
 	</p>
-	<p>Try it. This assumes the estimate stays the same between tries:</p>
+	<p>
+		Use the controls to see the effect. In this example, the estimate stays the same for each try:
+	</p>
 	<GasCap />
 	<p>
-		The code did what I meant. The number was wrong. The cap compiled, it read well, and it couldn’t
-		do the one thing it was there for. That teammate set it below the block limit and split the long
-		function into smaller ones, and then we merged it:
+		The code was correct, but the number was wrong. The check compiled and was easy to read, but it
+		did not give protection. The same teammate set the maximum below the block limit and divided the
+		long function into smaller functions. Then we merged the change:
 	</p>
 	<pre><code>{merged}</code></pre>
 
-	<h2>What it still doesn’t cover</h2>
+	<h2>Limits of this work</h2>
 	<p>
-		The 19 unit tests check the two decisions: how much gas to ask for, and whether a failure looks
-		like running out. They don’t run the whole retry loop against a pretend network.
+		The 19 unit tests examine two decisions: the quantity of gas to request, and the probable cause
+		of a failure. They do not run the full retry loop with a simulated network.
 	</p>
 	<p>
-		Time limits have a catch, too. If the client stops waiting for a receipt, the transaction may
-		still go through later. A timeout means “I don’t know”, not “it failed”.
-	</p>
-
-	<h2>What I took from it</h2>
-	<p>
-		A safety limit is a claim about the system around it, so it has to come from that system. None
-		of my tests could catch this, because they never asked whether the number made sense. A person
-		who knew the network did.
+		Time limits also have a risk. If the client stops its wait for a receipt, the network can still
+		complete the transaction later. A timeout means that the result is unknown. It does not mean
+		that the transaction failed.
 	</p>
 
+	<h2>What I learned</h2>
 	<p>
-		<a href={pr}>Read the pull request and its review on GitHub</a>. The code above is shortened
-		from it.
+		A safety limit is a statement about the system around it. Thus, you must get the value from that
+		system. My tests could not find this error, because they did not examine the value. A person who
+		knew the network found it.
+	</p>
+
+	<p>
+		<a href={pr}>Read the pull request and its review on GitHub</a>. The code on this page is a
+		shorter version.
 	</p>
 </StoryPage>

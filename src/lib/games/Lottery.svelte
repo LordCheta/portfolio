@@ -29,8 +29,9 @@
 
 <div class="panel">
 	<p>
-		Every ball should come up about equally often. Each audit shows you {DRAWS} draws.
-		<b>{left} audits left.</b>
+		In a fair machine, each ball occurs approximately the same number of times. Each audit shows {DRAWS}
+		draws.
+		<b>{left} audits remain.</b>
 	</p>
 	<div class="machines">
 		{#each NAMES as name, m (name)}
@@ -59,10 +60,10 @@
 		{#if accused !== null}
 			<p class="verdict">
 				{accused === game.rigged
-					? `Right. ${NAMES[game.rigged]} was favouring ball ${game.ball + 1}, and you had ${left} audits to spare.`
-					: `${NAMES[accused]} was honest. ${NAMES[game.rigged]} was favouring ball ${game.ball + 1}.`}
+					? `Correct. The ${NAMES[game.rigged]} machine selected ball ${game.ball + 1} too frequently. Audits that remain: ${left}.`
+					: `This is not correct. The ${NAMES[accused]} machine was fair. The ${NAMES[game.rigged]} machine selected ball ${game.ball + 1} too frequently.`}
 			</p>
-			<button class="btn" onclick={again}><Icon name="again" /> New licences</button>
+			<button class="btn" onclick={again}><Icon name="again" /> Start again</button>
 		{/if}
 	</div>
 </div>
@@ -70,12 +71,13 @@
 <style>
 	.machines {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
 		gap: 24px;
 		margin-bottom: 20px;
 	}
 	h3 {
 		margin: 0 0 8px;
+		font-size: 20px;
 	}
 	.bars {
 		display: grid;
@@ -108,7 +110,7 @@
 		font-weight: 600;
 	}
 	.btn {
-		padding-inline: 16px;
+		padding-inline: 13px;
 	}
 	.verdict {
 		margin-bottom: 16px;

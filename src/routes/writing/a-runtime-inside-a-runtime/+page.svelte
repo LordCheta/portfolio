@@ -5,17 +5,17 @@
 	const guesses = [
 		[
 			'The settings file',
-			'Fair, and it was involved: a missing key started all this. But a missing key should give you a clear message, not a panic.',
+			'This setting was the first cause. But a missing key must give a clear message, not a panic.',
 			false
 		],
 		[
 			'Tokio itself',
-			'Tokio was only the messenger. It refuses to do something unsafe, and it was right to.',
+			'Tokio only showed the problem. It prevented an unsafe operation, and this was correct.',
 			false
 		],
 		[
-			'Whatever runs when startup fails',
-			'Yes. The panic came from the cleanup, not from the original problem.',
+			'The code that runs when startup fails',
+			'This is correct. The cleanup caused the panic. The initial problem did not cause it.',
 			true
 		]
 	] as const;
@@ -55,17 +55,17 @@ let broker_fut = {
 
 <StoryPage
 	slug="a-runtime-inside-a-runtime"
-	description="How a missing setting turned into a Tokio panic that hid the real error, and the small fix."
+	description="A missing setting caused a Tokio panic that hid the real error. This report shows the cause and the correction."
 >
 	<p>
-		In October 2025 I was working on the Union Bridge client, a set of Rust services that connect
-		Bitcoin and Rootstock. If you started it without a wallet key in your environment, it should
-		have told you so. It panicked instead:
+		In October 2025, I worked on the Union Bridge client. This is a set of Rust services that
+		connect Bitcoin and Rootstock. If you started it without a wallet key, it did not tell you about
+		the missing key. It gave this panic:
 	</p>
 	<pre>Cannot drop a runtime in a context where blocking is not allowed</pre>
-	<p>That message says nothing about a wallet key. So where would you look first?</p>
+	<p>This message does not refer to a wallet key. Where do you look first?</p>
 
-	<div class="guess" role="group" aria-label="Where would you look first?">
+	<div class="guess" role="group" aria-label="Where do you look first?">
 		{#each guesses as [label], i (label)}
 			<button class="btn alt" aria-pressed={picked === i} onclick={() => (picked = i)}
 				>{label}</button
@@ -74,41 +74,41 @@ let broker_fut = {
 	</div>
 	<p class="verdict" aria-live="polite">{picked >= 0 ? guesses[picked][1] : ''}</p>
 
-	<h2>What was going on</h2>
+	<h2>The cause</h2>
 	<p>
-		Tokio is the engine that runs asynchronous Rust code. The service had one, as most do. But its
-		message broker quietly started a second one of its own.
+		Tokio is the engine that runs asynchronous Rust code. The service had one Tokio runtime, which
+		is usual. But its message broker started a second runtime.
 	</p>
 	<p>
-		Shutting down a Tokio runtime can block, so Tokio won’t let you do it from inside asynchronous
-		code. The original author knew that, and wrote a careful shutdown task that dropped the broker
-		somewhere safe. The trouble was where that task sat:
+		When a Tokio runtime stops, it can block. Thus, Tokio does not let you stop a runtime from
+		asynchronous code. The initial author knew this. The author wrote a shutdown task that removed
+		the broker in a safe location. The position of that task was the problem:
 	</p>
 	<pre><code>{before}</code></pre>
 	<p>
-		It was created last. If anything failed before that line, the function returned early, Rust
-		cleaned up the broker on the spot, and that was inside asynchronous code. Tokio panicked, and
-		the panic replaced the useful error.
+		The code created this task last. If a step before it failed, the function returned early. Rust
+		then removed the broker immediately, in asynchronous code. Tokio caused a panic, and the panic
+		replaced the useful error.
 	</p>
 
-	<h2>The fix</h2>
-	<p>Create the shutdown task straight after the broker, before anything can fail:</p>
+	<h2>The correction</h2>
+	<p>Create the shutdown task immediately after the broker, before a step can fail:</p>
 	<pre><code>{after}</code></pre>
 	<p>
-		The task holds its own reference to the broker, so returning early no longer drops the last one
-		in the wrong place. The real error gets through. It also removed the awkward <code>get_mut</code
-		>
-		and
-		<code>close</code> calls, because dropping the broker already closes it.
+		The task has its own reference to the broker. If the function returns early, the broker stays in
+		memory until the task removes it safely. The user then sees the real error. This change also
+		removed the calls to <code>get_mut</code> and <code>close</code>, because Rust closes the broker
+		when it removes it.
 	</p>
 
-	<h2>What I took from it</h2>
+	<h2>What I learned</h2>
 	<p>
-		The path where everything works was well looked after. The bug was in the path where something
-		else had already gone wrong. When a resource needs special cleanup, I now set up the cleanup on
-		the very next line.
+		The usual path was correct. The error was in the path that runs after a different failure. If a
+		resource needs special cleanup, I now write the cleanup on the next line.
 	</p>
-	<p><a href={pr}>Read the pull request on GitHub</a>. The code above is shortened from it.</p>
+	<p>
+		<a href={pr}>Read the pull request on GitHub</a>. The code on this page is a shorter version.
+	</p>
 </StoryPage>
 
 <style>

@@ -58,12 +58,15 @@
 
 <div class="panel both">
 	<div>
-		<p><b>Match {at + 1} of {list.length}.</b> Exact score, 3 points. Right result, 1 point.</p>
+		<p>
+			<b>Match {at + 1} of {list.length}.</b> A correct score gives 3 points. A correct winner or draw
+			gives 1 point.
+		</p>
 		<div class="match">{@render side(f.home, 0)}{@render side(f.away, 1)}</div>
 		<div aria-live="polite">
 			{#if played}
 				<p class="verdict">
-					Full time: {f.home.name}
+					The match is complete: {f.home.name}
 					{f.result[0]}, {f.away.name}
 					{f.result[1]}. You get {mine}
 					{mine === 1 ? 'point' : 'points'}.
@@ -72,14 +75,14 @@
 					<p class="verdict">
 						{totals[RIVALS.length] === top
 							? totals.filter((x) => x === top).length > 1
-								? 'You share first place.'
-								: 'You win the league.'
-							: `You finished on ${totals[RIVALS.length]}. The winner had ${top}.`}
+								? 'You are first, together with a rival.'
+								: 'You are first in the table.'
+							: `You have ${totals[RIVALS.length]} points. The winner has ${top} points.`}
 					</p>
 				{/if}
-				<button class="btn" onclick={next}>{finished ? 'New season' : 'Next match'}</button>
+				<button class="btn" onclick={next}>{finished ? 'Start a new season' : 'Next match'}</button>
 			{:else}
-				<button class="btn" onclick={kick}>Lock it in and kick off</button>
+				<button class="btn" onclick={kick}>Confirm the score and start</button>
 			{/if}
 		</div>
 	</div>
@@ -126,7 +129,6 @@
 		width: 46px;
 		height: 46px;
 		border: 2px solid var(--ink);
-		border-radius: 8px;
 		background: var(--white);
 		font-size: 24px;
 		padding: 0;

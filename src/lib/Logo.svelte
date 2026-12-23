@@ -15,7 +15,7 @@
 		height: 40px;
 		flex: none;
 		fill: none;
-		stroke: currentColor;
+		stroke: var(--logo, var(--deep));
 		stroke-width: 3;
 		stroke-miterlimit: 8;
 	}

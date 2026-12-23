@@ -9,9 +9,9 @@
 	const other = $derived(stories.find((s) => s.slug !== slug)!);
 </script>
 
-<Head title="{story.title}: a Rust story" {description} />
+<Head title="{story.title}: a Rust report" {description} />
 
-<div class="band wash top" style:--tone={story.tone}>
+<div class="band top">
 	<div class="inner">
 		<h1>{story.title}</h1>
 		<p>{story.line}</p>
@@ -22,7 +22,7 @@
 	<div class="inner">
 		{@render children()}
 		<p class="other">
-			Another story: <a href={storyPath(other)}>{other.title}</a>
+			Read a different report: <a href={storyPath(other)}>{other.title}</a>
 			<Icon name="next" />
 		</p>
 	</div>
@@ -36,12 +36,18 @@
 	}
 	.story {
 		font-size: 18px;
+		padding-top: 0;
 	}
 	.story .inner {
-		background: var(--white);
-		border-radius: 12px;
-		padding: clamp(18px, 3vw, 40px);
-		max-width: 760px;
+		/* The backdrop fades out behind the text instead of being cut off by it. */
+		background: linear-gradient(
+			90deg,
+			transparent,
+			var(--white) 90px calc(100% - 90px),
+			transparent
+		);
+		padding-inline: clamp(0px, 9vw - 40px, 90px);
+		max-width: 880px;
 	}
 	.other {
 		margin: 36px 0 0;
@@ -56,7 +62,6 @@
 		background: var(--sage-900);
 		color: var(--white);
 		padding: 18px 20px;
-		border-radius: 8px;
 		overflow-x: auto;
 		margin: 0 0 1.2em;
 	}

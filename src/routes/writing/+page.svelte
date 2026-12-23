@@ -4,14 +4,16 @@
 </script>
 
 <Head
-	title="Engineering stories: Chinaechetam Maduabuchi"
-	description="Short, true stories from building the Union Bridge client in Rust, each with the public code behind it."
+	title="Engineering reports: Chinaechetam Maduabuchi"
+	description="Short reports about real problems in the Union Bridge client, with links to the public code."
 />
 
-<section class="band wash">
+<section class="band">
 	<div class="inner">
-		<h1>Engineering stories</h1>
-		<p class="lead">Short and true, with the public code behind each one.</p>
+		<h1>Engineering reports</h1>
+		<p class="lead">
+			These are short reports about real problems. Each report has a link to the public code.
+		</p>
 		<ul>
 			{#each stories as s (s.slug)}
 				<li>
@@ -26,9 +28,6 @@
 </section>
 
 <style>
-	section {
-		--tone: var(--sage-200);
-	}
 	.lead {
 		font-size: 21px;
 		font-weight: 500;

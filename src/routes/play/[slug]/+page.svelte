@@ -54,7 +54,7 @@
 		<p class="hook">{p.hook}</p>
 	</Bridge>
 {:else}
-	<section class="band wash stage" style:--tone="var(--tone-{p.tone})">
+	<section class="band stage">
 		<div class="inner">
 			<div class="top">
 				<div>
@@ -88,9 +88,9 @@
 			<Evidence {p} />
 		</div>
 		<div>
-			<h3>What the game shows</h3>
+			<h3>The idea</h3>
 			<p>{p.idea}</p>
-			<h3>What’s simplified</h3>
+			<h3>Differences from the real system</h3>
 			<p>{p.simplified}</p>
 		</div>
 	</div>

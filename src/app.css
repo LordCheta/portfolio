@@ -1,8 +1,7 @@
 /*
- * Colours from Volkan's "a clean palette" (x.com/volkanakielle/status/2127090722142892328).
- * Neutrals carry the page and sage leads: buttons and dark panels. In the
- * bridge, amber is always Bitcoin and sky is always Rootstock. The project
- * tiles mix the whole palette.
+ * A white page drawn in deep green, like an engineering drawing. Vermilion marks
+ * one thing only: what is false or active. Amber is Bitcoin. The scale names
+ * (sage, stone, amber) come from the first palette and are used across the games.
  */
 @font-face {
 	font-family: Allo;
@@ -12,42 +11,37 @@
 }
 :root {
 	color-scheme: light;
-	--paper: #f3f1ec;
+	--paper: #fff;
 	--white: #fff;
-	--stone-100: #efebe2;
-	--stone-200: #dad6cd;
-	--stone-300: #c1bdb5;
-	--slate: #5b5f66;
-	--graphite-600: #6d6c69;
-	--ink: #1f1e1c;
-	--sage-200: #cbdfc6;
-	--sage-300: #aec5ab;
-	--sage-400: #90aa8d;
-	--sage-500: #6e8a6a;
-	--sage-600: #5b7457;
-	--sage-700: #435942;
-	--sage-800: #2e3f2c;
-	--sage-900: #1a2817;
-	--indigo-300: #a5b8ff;
-	--indigo: #3a4fd1;
-	--sky-100: #dbeefd;
-	--sky-200: #b5ddff;
-	--sky-700: #1e5880;
-	--coral-100: #ffe4dd;
-	--coral-200: #fdc9bc;
-	--coral: #e2664b;
-	--amber-100: #ffe7c8;
-	--amber-200: #fcd091;
-	--amber: #e0a23a;
-	--amber-700: #6f4a03;
-	--crimson: #c23b3b;
-	--crimson-700: #912727;
-	/* Backgrounds a project can have; see Tone in projects.ts. */
-	--tone-stone: var(--stone-200);
-	--tone-sage: var(--sage-200);
-	--tone-sky: var(--sky-200);
-	--tone-amber: var(--amber-200);
-	--tone-coral: var(--coral-200);
+	--deep: #12402f;
+	--stone-100: #f0f4f1;
+	--stone-200: #d8dfda;
+	--stone-300: #aebab3;
+	--slate: #46544c;
+	--graphite-600: #56635c;
+	--ink: #13201b;
+	--sage-200: #dce8e1;
+	--sage-300: #b3cabe;
+	--sage-400: #7fa391;
+	--sage-500: #4a7863;
+	--sage-600: #12402f;
+	--sage-700: #0c3023;
+	--sage-800: #1f5a44;
+	--sage-900: #12402f;
+	--indigo-300: #9fc4b2;
+	--indigo: #236b51;
+	--sky-100: #eaf2ed;
+	--sky-200: #cfe2d8;
+	--sky-700: #1f5a44;
+	--coral-100: #fbe8e0;
+	--coral-200: #f6cbb9;
+	--coral: #cf4517;
+	--amber-100: #fdf1dc;
+	--amber-200: #f6d79f;
+	--amber: #e29a2c;
+	--amber-700: #744700;
+	--crimson: #bb350c;
+	--crimson-700: #962a09;
 	--sans: Allo, 'Helvetica Neue', Arial, sans-serif;
 	--mono: 'Overpass Mono Variable', ui-monospace, Menlo, monospace;
 }
@@ -69,61 +63,18 @@ body {
 .band {
 	padding: clamp(36px, 6vw, 88px) max(5vw, 16px);
 }
-/*
- * Sections have no hard edges. A .wash rises out of the page colour into its
- * --tone and sinks back; tones are all light, so dark text is safe throughout.
- * .dusk and .dawn are empty strips that lead into and out of the darkest sage.
- */
-.wash {
-	padding-bottom: clamp(90px, 11vw, 160px);
-	background: linear-gradient(
-		var(--paper),
-		color-mix(in srgb, var(--tone) 55%, var(--paper)) 70px,
-		var(--tone) 170px,
-		var(--tone) calc(100% - 200px),
-		color-mix(in srgb, var(--tone) 45%, var(--paper)) calc(100% - 80px),
-		var(--paper)
-	);
-}
-.dusk,
-.dawn {
-	height: clamp(150px, 18vw, 260px);
-	background: linear-gradient(
-		var(--turn, to bottom),
-		var(--paper),
-		color-mix(in srgb, var(--sage-200) 55%, var(--paper)) 18%,
-		var(--sage-200) 34%,
-		var(--sage-400) 54%,
-		var(--sage-600) 71%,
-		var(--sage-800) 88%,
-		var(--sage-900)
-	);
-}
-.dawn {
-	--turn: to top;
-	margin-top: -1px; /* these overlaps stop a hairline showing at the join */
-}
-.dusk {
-	margin-bottom: -1px;
-}
-@media print {
-	.dusk,
-	.dawn {
-		display: none;
-	}
-}
-/* Content sits above the dot field in Field.svelte; band colours sit below it. */
+/* Content sits above the dot field in Field.svelte; which sits above any band colour. */
 .inner {
 	position: relative;
 	z-index: 1;
-	max-width: 1240px;
+	max-width: 1280px;
 	margin-inline: auto;
 }
 h1,
 h2,
 h3 {
-	font-weight: 700;
-	line-height: 1.08;
+	font-weight: 600;
+	line-height: 1.1;
 	letter-spacing: -0.008em;
 	margin: 0 0 0.5em;
 	text-wrap: balance;
@@ -176,7 +127,6 @@ button:disabled {
 	padding: 11px 20px;
 	gap: 9px;
 	border: 2px solid var(--sage-600);
-	border-radius: 8px;
 	background: var(--sage-600);
 	color: var(--white);
 	font: 600 17px/1.2 var(--sans);
@@ -211,7 +161,7 @@ button:disabled {
 }
 .panel {
 	background: var(--white);
-	border-radius: 12px;
+	border: 1.5px solid var(--deep);
 	padding: clamp(16px, 2.4vw, 28px);
 }
 .sr {

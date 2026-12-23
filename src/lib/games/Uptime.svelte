@@ -23,8 +23,8 @@
 
 <div class="panel">
 	<p>
-		Each bar is one check of the API. Taller means slower. Set the alarm, then see who it would have
-		woken up.
+		Each bar shows one check of the API. A taller bar is a slower response. Set the alarm. Then run
+		the day to see when the alarm starts.
 	</p>
 	<div class="chart">
 		<svg
@@ -32,7 +32,7 @@
 			preserveAspectRatio="none"
 			role="img"
 			aria-label="Response time for {CHECKS} checks. {ran
-				? `${plural(a.fired.length, 'alarm')} went off.`
+				? `The alarm started ${plural(a.fired.length, 'time')}.`
 				: ''}"
 		>
 			{#if ran}
@@ -71,10 +71,12 @@
 			{/if}
 		</svg>
 	</div>
-	{#if ran}<p class="key">Shaded: real trouble. Red marks below: your alarm going off.</p>{/if}
+	{#if ran}<p class="key">
+			The shaded areas show real problems. The red marks show when your alarm started.
+		</p>{/if}
 	<div class="set">
 		<label for="slow">
-			Too slow after <b>{timeout} ms</b>
+			Maximum response time: <b>{timeout} ms</b>
 			<input
 				id="slow"
 				type="range"
@@ -86,7 +88,7 @@
 			/>
 		</label>
 		<label for="misses">
-			Alarm after <b>{misses} in a row</b>
+			Slow checks before the alarm: <b>{misses}</b>
 			<input
 				id="misses"
 				type="range"
@@ -100,17 +102,17 @@
 	<div aria-live="polite">
 		{#if ran}
 			<p class="verdict">
-				Caught {a.caught} of 3 problems, with {plural(a.falseAlarms, 'false alarm')}.
-				{#if perfect}Everyone slept, and nothing was missed.
-				{:else if a.falseAlarms}People will start ignoring it.
-				{:else if a.caught < 3}Customers noticed before you did.
-				{:else}It took {a.delay} checks to notice, though. Aim for 3 or fewer.{/if}
+				The alarm found {a.caught} of 3 problems, with {plural(a.falseAlarms, 'false alarm')}.
+				{#if perfect}This is the best result.
+				{:else if a.falseAlarms}People ignore an alarm that is frequently false.
+				{:else if a.caught < 3}The customers found a problem before you did.
+				{:else}But the alarm started after {a.delay} checks. The target is 3 checks or fewer.{/if}
 			</p>
 		{/if}
 		<div class="row">
 			<button class="btn" disabled={ran} onclick={run}>Run the day</button>
 			{#if ran && perfect}<button class="btn alt" onclick={tomorrow}
-					><Icon name="again" /> Try the same settings tomorrow</button
+					><Icon name="again" /> Use the same settings for the next day</button
 				>{/if}
 		</div>
 	</div>

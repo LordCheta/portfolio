@@ -16,26 +16,25 @@
 
 <div class="panel won">
 	<div class="head">
-		<h2>{next ? 'Solved' : `All ${all} solved`}</h2>
+		<h2>{next ? 'Complete' : `All ${all} games are complete`}</h2>
 		<Lights />
 	</div>
 	{#if next}
 		<p>
-			That’s {solved.count} of {all}. You’ve played with the idea; now see what I did on the real
-			one.
+			You completed {solved.count} of {all} games. You used the idea. Now read about the real project.
 		</p>
 	{:else}
-		<p>You’ve now had a go at everything on my CV. I’d love to hear what you thought.</p>
+		<p>You completed a game for each project on my CV. Please send me your comments.</p>
 	{/if}
 	<div class="row">
 		{#if next}
-			<a class="btn" href="#real">See the real project</a>
+			<a class="btn" href="#real">Read about the real project</a>
 			<a class="btn alt" href="/play/{next.slug}"><Icon name="play" /> Next: “{next.game}”</a>
 		{:else}
 			<a
 				class="btn"
-				href="mailto:{site.email}?subject={encodeURIComponent(`I solved all ${all} games`)}"
-				><Icon name="mail" /> Tell me about it</a
+				href="mailto:{site.email}?subject={encodeURIComponent(`I completed all ${all} games`)}"
+				><Icon name="mail" /> Send comments</a
 			>
 			<a class="btn alt" href="#real">See the real project</a>
 		{/if}

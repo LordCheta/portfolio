@@ -10,49 +10,49 @@
 	}[] = [
 		{
 			icon: 'trust',
-			need: 'Work when nobody trusts each other',
+			need: 'Operate between parties without trust',
 			answer:
-				'I was one of the engineers who built the Union Bridge client, in Rust. It helps move bitcoin between two blockchains, and it’s designed to stay safe if just one operator is honest.',
+				'I was one of the engineers who built the Union Bridge client, in Rust. It helps to move bitcoin between two blockchains. The design keeps the bridge safe if one operator is honest.',
 			slug: 'union-bridge',
-			game: 'Rob the bridge'
+			game: 'Dispute a false claim'
 		},
 		{
 			icon: 'uptime',
-			need: 'Stay up',
+			need: 'Stay available',
 			answer:
-				'I split Youverify’s identity checks into separate gRPC services. Response times fell by more than half, and the system supported 99.9% uptime.',
+				'I divided the identity checks at Youverify into gRPC services. The response time decreased by more than half. The system supported 99.9% uptime.',
 			slug: 'microservices',
-			game: 'Hold 99.9%'
+			game: 'Balance the load'
 		},
 		{
 			icon: 'money',
-			need: 'Handle real money',
+			need: 'Process real money',
 			answer:
-				'I led the backend of Obiex, a crypto trading platform. It processed over $500K in its first month of private beta.',
+				'I led the backend work for Obiex, a crypto trading platform. It processed more than $500K in the first month of its private beta.',
 			slug: 'obiex',
-			game: 'Be the exchange'
+			game: 'Match the orders'
 		},
 		{
 			icon: 'fake',
-			need: 'Catch a fake',
+			need: 'Find false data',
 			answer:
-				'I led Youverify’s Core API, which handled more than 10,000 identity and address checks every month.',
+				'I led the work on the Core API at Youverify. It did more than 10,000 identity and address checks each month.',
 			slug: 'identity',
-			game: 'Spot the mismatch'
+			game: 'Compare the records'
 		},
 		{
 			icon: 'rules',
-			need: 'Survive changing rules',
+			need: 'Continue when rules change',
 			answer:
-				'I designed a cross-border payments MVP whose message layer stayed the same while the compliance rules around it kept moving.',
+				'I designed an MVP for payments between countries. Its message layer stayed the same when the compliance rules changed.',
 			slug: 'remittance',
-			game: 'Send it home'
+			game: 'Send a payment'
 		},
 		{
 			icon: 'people',
-			need: 'Outlast the person who built it',
+			need: 'Continue after its builder leaves',
 			answer:
-				'I started an intern-to-hire programme at Youverify. 80% of the trainees became full-time hires, and it kept running after I left.',
+				'I designed and led a program at Youverify that trained interns. 80% of the trainees became full-time employees. The program continued after I left.',
 			slug: null,
 			game: ''
 		}
@@ -63,7 +63,7 @@
 
 <div class="needs">
 	<div>
-		<h2>What do you need your system to do?</h2>
+		<h2>What must your system do?</h2>
 		<div class="list" role="group" aria-label="Pick a need">
 			{#each needs as n, i (n.need)}
 				<button aria-pressed={picked === i} onclick={() => (picked = i)}
@@ -79,8 +79,7 @@
 				{#if now.slug}<a class="btn alt" href="/play/{now.slug}"
 						><Icon name="play" /> Play “{now.game}”</a
 					>
-				{:else}<a class="btn alt" href="/work#teaching">More about that <Icon name="next" /></a
-					>{/if}
+				{:else}<a class="btn alt" href="/work#teaching">Read more <Icon name="next" /></a>{/if}
 			</div>
 		{/key}
 	</div>
@@ -105,7 +104,6 @@
 		padding: 11px 14px 9px;
 		margin-left: -14px;
 		font-size: 21px;
-		border-radius: 6px;
 	}
 	.list button:hover {
 		text-decoration: underline;
@@ -113,14 +111,12 @@
 		text-underline-offset: 0.2em;
 	}
 	.list button[aria-pressed='true'] {
-		background: var(--sage-800);
-		color: var(--white);
+		background: var(--sage-200);
 		text-decoration: none;
 	}
 	.answer {
-		background: var(--sage-600);
+		background: var(--deep);
 		color: var(--white);
-		border-radius: 12px;
 		padding: clamp(24px, 3.4vw, 44px);
 		display: grid;
 		align-items: center;
@@ -129,8 +125,7 @@
 	.answer p {
 		font-size: clamp(22px, 2.3vw, 30px);
 		line-height: 1.3;
-		font-weight: 700;
-		letter-spacing: -0.01em;
+		font-weight: 500;
 		margin-bottom: 24px;
 	}
 	.in {

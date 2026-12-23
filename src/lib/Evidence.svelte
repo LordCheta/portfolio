@@ -27,7 +27,7 @@
 	</ul>
 {/if}
 {#if p.slug === 'hardware-wallet'}
-	<p>These show the integration inside the public apps.</p>
+	<p>These links show the integration in the public apps.</p>
 {/if}
 {#if p.privateNote}<p>{p.privateNote}</p>{/if}
 

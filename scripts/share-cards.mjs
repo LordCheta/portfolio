@@ -16,21 +16,21 @@ const TYPES = { '.js': 'text/javascript', '.css': 'text/css', '.wasm': 'applicat
 
 // The real pages, stripped down to a title and a picture.
 const COMMON = `*{animation:none!important;transition:none!important}
-	::-webkit-scrollbar,.skip,header nav,header button,.dawn,.dusk,footer{display:none!important}
+	::-webkit-scrollbar,.skip,header nav,header button,footer,main~svg{display:none!important}
 	body{overflow:hidden!important} header{position:relative!important;height:92px!important;
 	padding:0 64px!important;font-size:27px!important;background:none!important;backdrop-filter:none!important}
 	header::after{display:none!important} header svg{height:56px!important}
 	.name span{display:inline!important}`;
 const GAME = `${COMMON} #real,.next,.game{display:none!important}
 	.stage{height:630px!important;margin-top:-92px!important;padding:92px 64px 0!important;
-	background:linear-gradient(var(--paper),var(--tone) 40%)!important}
+	background:none!important}
 	.top{height:500px!important;align-items:center!important;gap:48px!important}
 	h1{font-size:88px!important} .hook{font-size:36px!important;line-height:1.3!important}
 	.pic{display:block!important;width:470px!important;height:294px!important}`;
-const BRIDGE = `${COMMON} main>:not(.hero),.water,.road{display:none!important}
+const BRIDGE = `${COMMON} main>:not(.hero),.water{display:none!important}
 	.hero{min-height:0!important;height:538px!important} .title{padding:0 64px!important;max-width:none!important}
 	h1{font-size:76px!important} .title p{font-size:30px!important;max-width:none!important}
-	.title p a{display:none!important} .scene{margin-top:0!important}`;
+	.intro{display:block!important} .intro h1{font-size:58px!important} .title p{display:none!important} .scene{margin-top:0!important}`;
 const cardCss = (name) => (name === 'home' || name === 'union-bridge' ? BRIDGE : GAME);
 
 const server = createServer(async (req, res) => {

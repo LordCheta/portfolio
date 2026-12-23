@@ -9,7 +9,7 @@
 	let current = $state.raw<Incoming>(exchange(1).incoming[0]);
 	let mistakes = $state(0);
 	let traded = $state(0);
-	let note = $state('Click the sell order that should fill first.');
+	let note = $state('Select the sell order that must go first.');
 	const over = $derived(at >= queue.length);
 
 	function advance() {
@@ -23,17 +23,17 @@
 			mistakes++;
 			note =
 				o.price > current.limit
-					? `This buyer won’t pay more than $${current.limit}.`
+					? `This price is too high. The maximum for this buyer is $${current.limit}.`
 					: right && right.price < o.price
-						? 'Someone is selling for less.'
-						: 'Same price, but another seller was here first.';
+						? 'A different seller has a lower price.'
+						: 'The price is the same, but a different seller arrived earlier.';
 			return;
 		}
 		const f = fill(book, current, o.id);
 		traded += f.traded;
 		book = f.book;
 		current = f.incoming;
-		note = `Matched ${f.traded} at $${o.price}.`;
+		note = `You matched ${f.traded} at $${o.price}.`;
 		if (current.qty === 0) {
 			note += ' That order is complete.';
 			advance();
@@ -42,10 +42,10 @@
 	function none() {
 		if (nextMatch(book, current)) {
 			mistakes++;
-			note = 'There’s still a seller this buyer can afford.';
+			note = 'This is not correct. One seller has a price that this buyer can pay.';
 			return;
 		}
-		note = `Right. The other ${current.qty} will wait for a cheaper seller.`;
+		note = `Correct. The order for the other ${current.qty} waits for a lower price.`;
 		advance();
 	}
 	function again() {
@@ -55,7 +55,7 @@
 		queue = x.incoming;
 		current = queue[0];
 		at = mistakes = traded = 0;
-		note = 'Click the sell order that should fill first.';
+		note = 'Select the sell order that must go first.';
 	}
 </script>
 
@@ -63,16 +63,16 @@
 	{#if over}
 		<div role="status">
 			<p class="verdict">
-				{traded} coins traded with {mistakes === 0
-					? 'no mistakes. A fair market.'
-					: `${mistakes} ${mistakes === 1 ? 'mistake' : 'mistakes'}. Every one is an angry customer.`}
+				You traded {traded} coins with {mistakes === 0
+					? 'no errors. The market was fair.'
+					: `${mistakes} ${mistakes === 1 ? 'error' : 'errors'}. Each error is unfair to a customer.`}
 			</p>
-			<button class="btn" onclick={again}><Icon name="again" /> Open another day</button>
+			<button class="btn" onclick={again}><Icon name="again" /> Start a new day</button>
 		</div>
 	{:else}
 		<p class="verdict">
 			Buyer {at + 1} of {queue.length} wants {current.qty}
-			{current.qty === 1 ? 'coin' : 'coins'}, at no more than ${current.limit} each.
+			{current.qty === 1 ? 'coin' : 'coins'}, at a maximum of ${current.limit} each.
 		</p>
 		<p aria-live="polite">{note}</p>
 		<div class="head"><span>Arrived</span><span>Price</span><span>Coins for sale</span></div>
@@ -88,7 +88,7 @@
 				</button>
 			{/each}
 		</div>
-		<button class="btn alt" onclick={none}>No seller fits</button>
+		<button class="btn alt" onclick={none}>No seller is applicable</button>
 	{/if}
 </div>
 
@@ -117,7 +117,6 @@
 	.book button {
 		min-height: 48px;
 		border: 2px solid var(--sage-600);
-		border-radius: 8px;
 		background: var(--white);
 		font-weight: 500;
 	}

@@ -10,9 +10,9 @@
 	const now = $derived(list[Math.min(at, list.length - 1)]);
 	const over = $derived(at >= list.length);
 	const WHY = {
-		amount: 'The device showed ten times the amount.',
+		amount: 'The amount on the device was ten times larger.',
 		to: 'The middle of the address was different.',
-		action: 'The device asked for unlimited access.'
+		action: 'The device showed a request for unlimited access.'
 	};
 	function answer(sign: boolean) {
 		const ok = sign === !now.trap;
@@ -20,10 +20,10 @@
 		answered = {
 			ok,
 			text: now.trap
-				? `${ok ? 'Good catch.' : 'You signed a trap.'} ${WHY[now.trap]}`
+				? `${ok ? 'Correct.' : 'This is not correct. You signed a changed transaction.'} ${WHY[now.trap]}`
 				: ok
-					? 'Right, the two matched.'
-					: 'That one was fine. The two screens matched.'
+					? 'Correct. The two screens agree.'
+					: 'This is not correct. The two screens agree, so the transaction was safe.'
 		};
 	}
 	function next() {
@@ -51,22 +51,25 @@
 {#if over}
 	<div class="panel" role="status">
 		<p class="verdict">
-			{good} of {list.length} right. {good === list.length
-				? 'Your coins are safe with you.'
-				: 'One wrong signature can empty a wallet.'}
+			{good} of {list.length} answers are correct. {good === list.length
+				? 'Your coins are safe.'
+				: 'One incorrect signature can cause the loss of all your coins.'}
 		</p>
 		<button class="btn" onclick={again}><Icon name="again" /> Play again</button>
 	</div>
 {:else}
-	<p><b>Request {at + 1} of {list.length}.</b> Sign it only if the device agrees with the page.</p>
+	<p>
+		<b>Request {at + 1} of {list.length}.</b> Sign the transaction only if the device agrees with the
+		page.
+	</p>
 	<div class="pair">
 		<div class="page">
-			<div class="bar"><span></span><span></span><span></span> The website says</div>
+			<div class="bar"><span></span><span></span><span></span> The website shows</div>
 			{@render rows(now.page)}
 		</div>
 		<div class="device">
 			<div class="lcd">
-				<small>Your wallet says</small>
+				<small>Your wallet shows</small>
 				{@render rows(now.device)}
 			</div>
 			<div class="keys" aria-hidden="true"><span></span><span></span></div>
@@ -76,7 +79,7 @@
 		{#if answered}
 			<p class="verdict">{answered.text}</p>
 			<button class="btn" onclick={next}
-				>{at === list.length - 1 ? 'See the result' : 'Next'}</button
+				>{at === list.length - 1 ? 'Show the result' : 'Next'}</button
 			>
 		{:else}
 			<button class="btn" onclick={() => answer(true)}><Icon name="yes" /> Sign</button>
@@ -97,8 +100,7 @@
 	}
 	.page {
 		background: var(--white);
-		border-radius: 12px;
-		overflow: hidden;
+		border: 1.5px solid var(--deep);
 	}
 	.bar {
 		background: var(--stone-200);
@@ -118,13 +120,12 @@
 		padding: 18px;
 	}
 	.device {
-		background: linear-gradient(var(--sage-800), var(--ink));
+		background: var(--deep);
 		border-radius: 26px;
 		padding: 20px 20px 14px;
 	}
 	.lcd {
 		background: var(--sage-200);
-		border-radius: 8px;
 		padding: 12px 16px;
 	}
 	.lcd small {
@@ -139,7 +140,6 @@
 	.keys span {
 		width: 62px;
 		height: 12px;
-		border-radius: 6px;
 		background: var(--sage-200);
 	}
 	dl {

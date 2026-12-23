@@ -150,11 +150,14 @@ export function route(p: Payment, choice: readonly number[]) {
 	const received = hops.reduce((left, h) => left * (1 - h.fee / 100), p.amount);
 	const problems: string[] = [];
 	if (minutes > p.deadline)
-		problems.push(`It took ${minutes} minutes and the deadline was ${p.deadline}.`);
+		problems.push(
+			`The payment took ${minutes} minutes, but the time limit was ${p.deadline} minutes.`
+		);
 	const small = hops.find((h) => h.limit < p.amount);
-	if (small) problems.push(`${small.name} only handles up to $${small.limit}.`);
+	if (small) problems.push(`${small.name} has a limit of $${small.limit}.`);
 	const unchecked = p.needsCheck && hops.find((h) => !h.checked);
-	if (unchecked) problems.push(`${unchecked.name} doesn't check ID, and this payment needs it.`);
+	if (unchecked)
+		problems.push(`${unchecked.name} does not do an ID check, but this payment must have one.`);
 	return { minutes, received, problems };
 }
 export function bestRoute(p: Payment) {
@@ -177,9 +180,9 @@ export function payments(seed: number): Payment[] {
 				deadline: [90, 60, 75][round],
 				needsCheck: round > 0,
 				rule: [
-					'Get it there before the deadline.',
-					'New rule: every partner on the route must check ID.',
-					'New rule: partners now have limits, and ID checks still apply.'
+					'The payment must arrive before the time limit.',
+					'New rule: each partner on the route must do an ID check.',
+					'New rule: each partner has a limit. The ID check is also necessary.'
 				][round],
 				layers: HOPS.map((names) =>
 					names.map((name) => {

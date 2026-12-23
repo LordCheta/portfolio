@@ -2,6 +2,7 @@
 	import Icon from '$lib/Icon.svelte';
 	import { onMount, tick } from 'svelte';
 	import BridgeScene, { type Scene } from './BridgeScene.svelte';
+	import Tide from '$lib/Tide.svelte';
 	import { solved } from '$lib/solved.svelte';
 	import { loadEngine, type Engine, type LastStep, type Round } from '$lib/bridge';
 
@@ -36,27 +37,27 @@
 	// The real order of events, from the Union Bridge client's own flow docs.
 	const TOUR: { text: string; scene: Scene }[] = [
 		{
-			text: 'A user wants to use their bitcoin on Rootstock. They send it to an address that all the operators control together.',
+			text: 'A user wants to use bitcoin on Rootstock. The user sends it to an address that all the operators control together.',
 			scene: at({ user: 'left' })
 		},
 		{
-			text: 'The bitcoin stays there, locked. Each operator’s Union client sees the deposit, and a proof of it crosses to Rootstock.',
+			text: 'The bitcoin stays locked at this address. The Union client of each operator sees the deposit. A proof of the deposit moves to Rootstock.',
 			scene: at({ user: 'left', proof: 'right' })
 		},
 		{
-			text: 'Rootstock checks the proof and gives the user the same amount in rBTC to spend there.',
+			text: 'Rootstock examines the proof. Then it gives the user the same amount in rBTC, to spend on Rootstock.',
 			scene: at({ rbtc: true })
 		},
 		{
-			text: 'Later, the user hands the rBTC back and asks for their bitcoin. Now the request crosses the other way.',
+			text: 'Later, the user returns the rBTC and requests the bitcoin. This request moves in the opposite direction.',
 			scene: at({ proof: 'left' })
 		},
 		{
-			text: 'Usually the operators sign together and release it. If the signatures stall, one operator pays the user from their own pocket.',
+			text: 'Usually, the operators sign together and release the bitcoin. If the signatures are late, one operator pays the user with their own bitcoin.',
 			scene: at({ user: 'left', fronted: true })
 		},
 		{
-			text: 'That operator then claims the locked bitcoin, with a proof that they paid. The others have time to object. So, what if you lied?',
+			text: 'That operator then claims the locked bitcoin, with a proof of the payment. The other operators have time to object. What occurs if the proof is false?',
 			scene: at({ user: 'left', fronted: true, coin: 'operator' })
 		}
 	];
@@ -127,7 +128,7 @@
 	}
 </script>
 
-<section class="hero" aria-label="Rob the bridge, a playable demo">
+<section class="hero" aria-label="Dispute a false claim, a game">
 	<div class="title">{@render children?.()}</div>
 
 	<div class="scene" aria-hidden="true">
@@ -135,28 +136,9 @@
 			{scene}
 			masked={phase !== 'choose' && phase !== 'tour'}
 			asleep={bought}
+			idle={phase === 'choose'}
 			alarm={phase === 'choose' || phase === 'tour' ? -1 : challenger}
 		/>
-	</div>
-
-	<!-- The road is the program: eight sections, each one an eighth of what is in dispute. -->
-	<div class={['road', { live: playing }]} role="group" aria-label="Sections of the program">
-		{#each { length: 8 } as _, i (i)}
-			{@const from = range.lo + width * i}
-			<button
-				class={{ lie: playing && hover >= 0 && i >= hover }}
-				disabled={!playing}
-				data-focus={playing && i === 0 ? '' : undefined}
-				onclick={() => hide(i)}
-				onpointerenter={() => (hover = i)}
-				onpointerleave={() => (hover = -1)}
-				aria-label="Hide the lie in {width > 1
-					? `steps ${f(from + 1)} to ${f(from + width)}`
-					: `step ${f(from + 1)}`}"
-			>
-				<span class="mono">{playing ? f(from + 1) : ''}</span>
-			</button>
-		{/each}
 	</div>
 
 	<div class="water" bind:this={water}>
@@ -164,15 +146,15 @@
 			{#if phase === 'choose'}
 				<div class="split">
 					<p class="verdict">
-						The bitcoin never crosses this bridge. It’s locked on the left, and proofs cross
-						instead. You’re one of the operators guarding it.
+						The bitcoin does not move across this bridge. It stays locked on the left, and only
+						proofs move across. You are one of the operators that protect it.
 					</p>
 					<div class="row">
 						<button class="btn sun" onclick={() => go('bribe')}
-							><Icon name="steal" /> Steal it</button
+							><Icon name="steal" /> Try to steal it</button
 						>
 						<button class="btn ghost" onclick={() => show(0)}
-							><Icon name="tour" /> Show me how it works</button
+							><Icon name="tour" /> Show the procedure</button
 						>
 					</div>
 				</div>
@@ -191,7 +173,7 @@
 								>Next <Icon name="next" /></button
 							>
 						{:else}
-							<button class="btn sun" onclick={() => go('bribe')}>Try lying</button>
+							<button class="btn sun" onclick={() => go('bribe')}>Make a false claim</button>
 						{/if}
 					</div>
 				</div>
@@ -199,8 +181,8 @@
 				<div class="split">
 					<div>
 						<p class="verdict" tabindex="-1" data-focus>
-							You’ll claim the bitcoin without paying the user, and forge the proof. Any operator
-							can challenge you. Who will you bribe?
+							You claim the bitcoin, but you did not pay the user. Your proof is false. Each
+							operator can object. Select the operators to bribe.
 						</p>
 						<div class="row bribes">
 							{#each OTHERS as name, i (name)}
@@ -209,7 +191,11 @@
 						</div>
 					</div>
 					<button class="btn sun" onclick={claim} disabled={!engine}>
-						{failed ? 'The engine didn’t load' : engine ? 'Submit the forged claim' : 'Loading…'}
+						{failed
+							? 'The engine did not start'
+							: engine
+								? 'Send the false claim'
+								: 'The engine starts…'}
 					</button>
 				</div>
 			{:else if phase === 'hide'}
@@ -217,69 +203,90 @@
 					<div>
 						{#if round === 0}
 							<p class="verdict">
-								{OTHERS[challenger]} ran the same {f(4096)}-step program and got a different answer.
-								Your lie is in one of those steps. Pick a section of road to hide it in.
+								{OTHERS[challenger]} ran the same program of {f(4096)} steps and got a different result.
+								One of your steps is false. Select a section to hide it.
 							</p>
 						{:else}
 							<p class="verdict">
-								{OTHERS[challenger]} found the right section by comparing hashes. {f(range.len)} steps
-								left. Hide it again.
+								{OTHERS[challenger]} compared the hashes and found the correct section. {f(
+									range.len
+								)} steps remain. Hide the false step again.
 							</p>
 						{/if}
 					</div>
 					{#if last}{@render hashes(last)}{/if}
 				</div>
+				{@render cells()}
 			{:else if phase === 'court' && step && last}
 				<div class="split">
 					<div>
 						<p class="verdict" tabindex="-1" data-focus>
-							One step left: number {f(range.lo + 1)}. Running {f(4096)} steps is too much for Bitcoin.
-							Running one isn’t.
+							Only step {f(range.lo + 1)} remains. Bitcoin cannot run {f(4096)} steps, but it can run
+							one step.
 						</p>
 						<p class="mono sum">
 							{f(step.before)}, {step.text}<br />
-							You claimed {f(step.claimed)}
+							Your result: {f(step.claimed)}
 						</p>
 					</div>
-					<button class="btn sun" onclick={() => go('caught')}>Let Bitcoin check it</button>
+					<button class="btn sun" onclick={() => go('caught')}>Let Bitcoin examine it</button>
 				</div>
 			{:else if phase === 'caught' && step}
 				<div class="split">
 					<div>
 						<p class="verdict" tabindex="-1" data-focus>
-							Caught. The answer is <span class="mono">{f(step.actual)}</span>. You lose your
-							{DEPOSIT} BTC deposit, and the bitcoin stays put.
+							Bitcoin rejected your claim. The correct result is <span class="mono"
+								>{f(step.actual)}</span
+							>. You lose your deposit of {DEPOSIT} BTC, and the bitcoin stays locked.
 						</p>
 						<p class="note">
-							I tested all {f(4096)} hiding places. None of them work.
+							I tested all {f(4096)} positions. The search finds the false step in each of them.
 						</p>
 					</div>
 					<div class="row">
-						<button class="btn sun" onclick={reset}><Icon name="again" /> Try another way</button>
-						<a class="btn ghost" href="/#games">Play the other games</a>
+						<button class="btn sun" onclick={reset}><Icon name="again" /> Try again</button>
+						<a class="btn ghost" href="/#games">Go to the other games</a>
 					</div>
 				</div>
 			{:else if phase === 'stolen'}
 				<div class="split">
 					<div>
 						<p class="verdict" tabindex="-1" data-focus>
-							You got away with it. Nobody was left to object, so Bitcoin never looked.
+							You stole the bitcoin. No operator objected, so Bitcoin did not examine the claim.
 						</p>
 						<p class="note">
-							That’s the bridge’s one assumption: at least one operator is honest. Not most of them,
-							just one.
+							The bridge has one condition: a minimum of one operator must be honest.
 						</p>
 					</div>
 					<div class="row">
-						<button class="btn sun" onclick={reset}>Leave one honest</button>
-						<a class="btn ghost" href="/#games">Play the other games</a>
+						<button class="btn sun" onclick={reset}>Try with one honest operator</button>
+						<a class="btn ghost" href="/#games">Go to the other games</a>
 					</div>
 				</div>
 			{/if}
 		</div>
 	</div>
 </section>
-<div class="dawn"></div>
+<Tide />
+
+{#snippet cells()}
+	<!-- Eight sections, each one an eighth of what is in dispute. -->
+	<div class="cells" role="group" aria-label="Sections of the program">
+		{#each { length: 8 } as _, i (i)}
+			{@const from = range.lo + width * i}
+			<button
+				class={{ lie: hover >= 0 && i >= hover }}
+				data-focus={i === 0 ? '' : undefined}
+				onclick={() => hide(i)}
+				onpointerenter={() => (hover = i)}
+				onpointerleave={() => (hover = -1)}
+				aria-label="Hide the false step in {width > 1
+					? `steps ${f(from + 1)} to ${f(from + width)}`
+					: `step ${f(from + 1)}`}"><span class="mono">{f(from + 1)}</span></button
+			>
+		{/each}
+	</div>
+{/snippet}
 
 {#snippet hashes(r: Round)}
 	<table class="mono">
@@ -303,70 +310,63 @@
 	.hero {
 		display: flex;
 		flex-direction: column;
-		background: var(--paper);
-		min-height: calc(100svh - 64px);
+		min-height: min(calc(100svh - 64px), 900px);
 	}
 	.title {
 		padding: 22px max(5vw, 16px) 0;
 		width: 100%;
-		max-width: calc(1240px + 10vw);
+		max-width: calc(1280px + 10vw);
 		margin-inline: auto;
 	}
 	.scene {
-		flex: 1;
-		min-height: 230px;
+		flex: 100 1 auto;
+		min-height: clamp(270px, 33vw, 420px);
+		max-height: max(36vw, 300px); /* any taller and the side labels leave the window */
 		position: relative;
 		z-index: 1;
-		margin-top: 28px;
+		margin-top: 20px;
 		overflow-x: clip;
 	}
 	.title {
 		position: relative;
 		z-index: 1;
 	}
-	.road {
-		position: relative;
-		z-index: 1;
+	.cells {
 		display: grid;
 		grid-template-columns: repeat(8, minmax(0, 1fr));
-		background: var(--sage-900);
-		border-block: 6px solid var(--ink);
-		gap: 3px;
+		margin-top: 18px;
+		border: 1.5px solid var(--white);
 	}
-	.road button {
-		height: 58px;
+	.cells button {
+		height: 56px;
 		border: 0;
+		border-left: 1.5px solid var(--deep);
 		padding: 0;
-		background: linear-gradient(
-			var(--sage-800) 0 46%,
-			var(--stone-300) 46% 54%,
-			var(--sage-800) 54%
-		);
+		background: var(--white);
 		color: var(--ink);
-		border-radius: 0;
-		transition: background-color 0.15s;
 	}
-	.road.live button {
-		background: var(--stone-100);
+	.cells button:first-child {
+		border-left: 0;
 	}
-	.road.live button:hover,
-	.road.live button.lie {
-		background: var(--coral-200);
+	.cells button:hover,
+	.cells .lie {
+		background: var(--coral);
+		color: var(--white);
 	}
-	.road.live button:focus-visible {
+	.cells button:focus-visible {
 		outline: 4px solid var(--amber);
 		outline-offset: -4px;
-		box-shadow: none;
 	}
-	.road span {
-		font-size: clamp(13px, 1.4vw, 17px);
+	.cells span {
+		font-size: clamp(11.5px, 1.4vw, 17px);
 		font-weight: 600;
 	}
 	.water {
-		background: var(--sage-900);
+		flex: 1 0 auto;
+		background: var(--deep);
 		color: var(--white);
-		padding: 26px max(5vw, 16px) 30px;
-		min-height: 190px;
+		padding: 22px max(5vw, 16px) 26px;
+		min-height: 130px;
 		display: grid;
 		align-items: center;
 	}
@@ -447,6 +447,11 @@
 		background: var(--amber);
 		color: var(--ink);
 	}
+	@media (max-width: 1000px) {
+		.hero {
+			min-height: 0;
+		}
+	}
 	@media (max-width: 600px) {
 		table {
 			font-size: 13px;
@@ -470,7 +475,7 @@
 			font-size: 18px;
 		}
 		.scene {
-			margin-top: 0;
+			margin-top: 34px;
 		}
 	}
 </style>

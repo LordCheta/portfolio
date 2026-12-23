@@ -10,11 +10,11 @@
 			when: 'May 2022 – Apr 2026',
 			where: 'Remote',
 			did: [
-				'Built core Rust components for Union Bridge, a decentralized multi-client protocol for trust-minimized Bitcoin and Rootstock peg-in and peg-out flows using BitVMX.',
-				'Contributed across the protocol: Rust bridge components, Solidity contracts, React dApp modernization, and TypeScript SDKs for the Rootstock Collective DAO.',
-				'Modernized the Rootstock Name Service protocol and RNS Manager dApp with coordinated contract and frontend updates.',
-				'Developed and maintained TypeScript SDKs, including a hardware-wallet integration SDK used across Collective DAO dApps.',
-				'Designed a cross-border remittance protocol MVP on AWS Serverless and Nest.js, keeping the message layer modular as compliance and protocol requirements changed.'
+				'I built core Rust components for Union Bridge. This decentralized multi-client protocol uses BitVMX for trust-minimized peg-in and peg-out flows between Bitcoin and Rootstock.',
+				'I worked on many parts of the protocol: Rust bridge components, Solidity contracts, React dApps, and TypeScript SDKs for the Rootstock Collective DAO.',
+				'I modernized the Rootstock Name Service protocol and the RNS Manager dApp. I updated the contracts and the frontend together.',
+				'I developed and maintained TypeScript SDKs. The Collective DAO dApps use one of them for hardware-wallet integration.',
+				'I designed an MVP of a cross-border remittance protocol on AWS Serverless and Nest.js. The message layer stayed modular when the compliance and protocol requirements changed.'
 			]
 		},
 		{
@@ -23,10 +23,10 @@
 			when: 'Apr 2020 – Jun 2022',
 			where: 'Lagos, Nigeria',
 			did: [
-				'Led development, integration and maintenance of Youverify Core API v1, supporting 10,000+ identity and address verification requests a month.',
-				'Re-architected identity and address verification into gRPC microservices using TypeScript and Vue.js, improving response time by 50%+ and supporting 99.9% uptime.',
-				'Built backend APIs for the Lagos State Lottery Board portal, covering licensing, administration and monitoring of gaming operators and agents.',
-				'Designed and led an intern-to-hire pilot that converted 80% of trainees to full-time hires. The program continued after my departure.'
+				'I led the development, integration and maintenance of Youverify Core API v1. It supported 10,000+ identity and address verification requests each month.',
+				'I changed the architecture of identity and address verification to gRPC microservices, with TypeScript and Vue.js. This improved the response time by 50%+ and supported 99.9% uptime.',
+				'I built backend APIs for the Lagos State Lottery Board portal. The APIs licensed, managed and monitored gaming operators and agents.',
+				'I designed and led an intern-to-hire pilot program. 80% of the trainees became full-time employees. The program continued after I left.'
 			]
 		},
 		{
@@ -35,9 +35,9 @@
 			when: 'Sep 2019 – Aug 2020',
 			where: 'Nigeria',
 			did: [
-				'Led backend development for Obiex, a crypto trading platform that processed $500K+ in its first month of private beta.',
-				'Built the prediction competition and leaderboard system for Sportive360.',
-				'Delivered backend work for Moonlight and redesigned a crypto exchange frontend in Vue.js.'
+				'I led the backend development for Obiex, a crypto trading platform. It processed $500K+ in the first month of its private beta.',
+				'I built the prediction competition and the leaderboard system for Sportive360.',
+				'I delivered backend work for Moonlight. I also redesigned the frontend of a crypto exchange in Vue.js.'
 			]
 		},
 		{
@@ -46,7 +46,7 @@
 			when: '2017 – 2018',
 			where: 'Nigeria',
 			did: [
-				'Built API uptime-monitoring tooling and UI MVPs for identity verification and enterprise web projects.'
+				'I built tools that monitored API uptime. I also built UI MVPs for identity verification and enterprise web projects.'
 			]
 		}
 	];
@@ -71,7 +71,7 @@
 		<h1>Chinaechetam Maduabuchi</h1>
 		<p class="lead">Senior backend and protocol engineer</p>
 		<p>
-			North Vancouver, BC. Open to remote and hybrid.<br />
+			North Vancouver, BC. Available for remote and hybrid roles.<br />
 			<a href="mailto:{site.email}">{site.email}</a>,
 			<a href={site.linkedin}>linkedin.com/in/mcheta</a>,
 			<a href={site.github}>github.com/LordCheta</a>
@@ -79,11 +79,12 @@
 		<p class="row screen">
 			<button class="btn" onclick={() => print()}><Icon name="print" /> Print or save as PDF</button
 			>
-			<a class="btn alt" href="/work"><Icon name="evidence" /> See the evidence</a>
+			<a class="btn alt" href="/work"><Icon name="evidence" /> Read the evidence</a>
 		</p>
 		<p>
-			Protocol and backend engineer with 6+ years building decentralized, distributed and financial
-			systems. Production experience in Rust, Solidity, TypeScript, AWS, gRPC and developer SDKs.
+			I am a protocol and backend engineer. I have 6+ years of experience with decentralized,
+			distributed and financial systems. I have production experience with Rust, Solidity,
+			TypeScript, AWS, gRPC and developer SDKs.
 		</p>
 
 		<h2>Experience</h2>
@@ -122,10 +123,15 @@
 
 <style>
 	.sheet {
+		overflow-wrap: anywhere;
 		position: relative;
 		z-index: 1;
-		background: var(--white);
-		border-radius: 12px;
+		background: linear-gradient(
+			90deg,
+			transparent,
+			var(--white) 70px calc(100% - 70px),
+			transparent
+		);
 		padding: clamp(18px, 3vw, 40px);
 		max-width: 820px;
 		margin-inline: auto;

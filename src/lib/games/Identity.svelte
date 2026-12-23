@@ -18,11 +18,11 @@
 			ok,
 			text: ok
 				? a.wrong
-					? 'Yes, that’s the one.'
-					: 'Verified. Everything matched.'
+					? 'Correct. This data does not agree.'
+					: 'Correct. All the data agrees.'
 				: a.wrong
-					? `Not quite. Check the ${a.wrong === 'Born' ? 'date of birth' : a.wrong === 'ID number' ? 'ID number' : a.wrong.toLowerCase()}.`
-					: 'You turned away an honest person. Everything matched.'
+					? `This is not correct. The error is in the ${a.wrong === 'Born' ? 'date of birth' : a.wrong === 'ID number' ? 'ID number' : a.wrong.toLowerCase()}.`
+					: 'This is not correct. All the data agrees, and you rejected an honest person.'
 		};
 	}
 	function next() {
@@ -39,15 +39,15 @@
 {#if over}
 	<div class="panel" role="status">
 		<p class="verdict">
-			{good} of {list.length} right. {good === list.length
-				? 'Nobody got past you, and nobody was turned away.'
-				: 'Near misses are why this job went to software.'}
+			{good} of {list.length} answers are correct. {good === list.length
+				? 'You found all the false data, and you did not reject an honest person.'
+				: 'Small differences are difficult to see. This is why software does this work.'}
 		</p>
-		<button class="btn" onclick={again}><Icon name="again" /> New applicants</button>
+		<button class="btn" onclick={again}><Icon name="again" /> Get new applicants</button>
 	</div>
 {:else}
 	<p>
-		<b>Applicant {at + 1} of {list.length}.</b> Tap the detail that doesn’t match, or verify them.
+		<b>Applicant {at + 1} of {list.length}.</b> Select the data that does not agree, or verify the applicant.
 	</p>
 	<div class="card">
 		<svg viewBox="0 0 120 140" aria-hidden="true">
@@ -79,7 +79,7 @@
 			/>
 		</svg>
 		<table>
-			<thead><tr><th></th><th scope="col">They say</th><th scope="col">Record</th></tr></thead>
+			<thead><tr><th></th><th scope="col">Applicant</th><th scope="col">Record</th></tr></thead>
 			<tbody>
 				{#each FIELDS as f (f)}
 					<tr class={{ hit: said && a.wrong === f }}>
@@ -88,7 +88,7 @@
 							><button
 								disabled={!!said}
 								onclick={() => answer(f)}
-								aria-label="{f}: {a.claimed[f]}. Report a mismatch">{a.claimed[f]}</button
+								aria-label="{f}: {a.claimed[f]}. Report a difference">{a.claimed[f]}</button
 							></td
 						>
 						<td>{a.record[f]}</td>
@@ -101,10 +101,10 @@
 		{#if said}
 			<p class="verdict">{said.text}</p>
 			<button class="btn" onclick={next}
-				>{at === list.length - 1 ? 'See the result' : 'Next applicant'}</button
+				>{at === list.length - 1 ? 'Show the result' : 'Next applicant'}</button
 			>
 		{:else}
-			<button class="btn" onclick={() => answer(null)}>Everything matches, verify</button>
+			<button class="btn" onclick={() => answer(null)}>All the data agrees. Verify.</button>
 		{/if}
 	</div>
 {/if}
@@ -115,7 +115,7 @@
 	}
 	.card {
 		background: var(--white);
-		border-radius: 12px;
+		border: 1.5px solid var(--deep);
 		padding: clamp(12px, 2vw, 24px);
 		display: flex;
 		gap: 24px;
@@ -124,7 +124,6 @@
 	svg {
 		width: 150px;
 		flex: none;
-		border-radius: 6px;
 	}
 	table {
 		border-collapse: collapse;
@@ -147,7 +146,6 @@
 		padding: 8px 12px;
 		background: var(--stone-100);
 		border: 2px solid transparent;
-		border-radius: 6px;
 		font-size: 18px;
 		font-variant-numeric: tabular-nums;
 	}

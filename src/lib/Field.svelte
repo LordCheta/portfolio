@@ -1,17 +1,15 @@
 <script lang="ts">
 	// The backdrop of every page: bundles of bridge cables that hang between
 	// unseen towers, twist slowly, and hum when the mouse crosses them. Lights
-	// cross over them, amber on Bitcoin's side and sky on Rootstock's.
+	// cross over them, amber on Bitcoin's side and green on Rootstock's.
 	import { onMount } from 'svelte';
 
 	let canvas: HTMLCanvasElement;
 
 	type Rgb = [number, number, number];
-	const SAGE: Rgb = [110, 138, 106];
-	const AMBER: Rgb = [224, 162, 58];
-	const CORAL: Rgb = [226, 102, 75];
-	const SKY: Rgb = [76, 147, 201];
-	const INDIGO: Rgb = [88, 120, 250];
+	const DEEP: Rgb = [18, 64, 47];
+	const LEAF: Rgb = [92, 142, 119];
+	const AMBER: Rgb = [212, 138, 24];
 
 	/** A bundle of cables. Nearer ones are thicker, faster and move more on scroll. */
 	const BUNDLES = [
@@ -22,10 +20,10 @@
 			fan: 120,
 			speed: 0.008,
 			near: 0.55,
-			ends: [SKY, INDIGO],
+			ends: [LEAF, DEEP],
 			n: 13
 		},
-		{ at: 0.66, span: 860, sag: 210, fan: 190, speed: -0.014, near: 1, ends: [SAGE, CORAL], n: 17 }
+		{ at: 0.66, span: 860, sag: 210, fan: 190, speed: -0.014, near: 1, ends: [DEEP, LEAF], n: 17 }
 	];
 	const STEP = 8;
 	/** Where the picture is held for people who turn motion off. */
@@ -92,7 +90,7 @@
 			strokes = BUNDLES.map((B) =>
 				Array.from({ length: B.n }, (_, s) => {
 					const c = mix(B.ends[0], B.ends[1], s / (B.n - 1));
-					const a = 0.2 + 0.2 * B.near;
+					const a = 0.06 + 0.2 * B.near;
 					const g = ctx!.createLinearGradient(0, 0, w, 0);
 					g.addColorStop(0, rgba(c, a * quiet));
 					g.addColorStop(0.45, rgba(c, a * quiet));
@@ -114,7 +112,7 @@
 			ctx!.clearRect(0, 0, w, h);
 			ctx!.lineCap = 'round';
 			BUNDLES.forEach((B, b) => {
-				ctx!.lineWidth = 0.7 + B.near * 0.6;
+				ctx!.lineWidth = 0.6 + B.near * 0.4;
 				for (let s = 0; s < B.n; s++) {
 					const p = plucks[b][s];
 					if (p && time - p.born > 3000) plucks[b][s] = null;
@@ -132,22 +130,18 @@
 					l.x = -20;
 					l.strand = (l.strand + 4) % BUNDLES[l.bundle].n;
 				}
-				const c = l.x < w / 2 ? AMBER : SKY;
+				const c = l.x < w / 2 ? AMBER : DEEP;
 				// Dim behind the text column, full strength in the open space beside it.
 				const lit = w > 800 ? 0.3 + 0.7 * Math.min(1, Math.max(0, l.x / w - 0.35) / 0.25) : 0.4;
 				const y = height(l.bundle, l.strand, l.x, time);
-				ctx!.lineWidth = 2.4;
+				ctx!.lineWidth = 1.8;
 				for (let i = 0; i < 9; i++) {
-					ctx!.strokeStyle = rgba(c, lit * 0.75 * (1 - i / 9) ** 1.6);
+					ctx!.strokeStyle = rgba(c, lit * 0.5 * (1 - i / 9) ** 1.6);
 					ctx!.beginPath();
 					ctx!.moveTo(l.x - i * 12, height(l.bundle, l.strand, l.x - i * 12, time));
 					ctx!.lineTo(l.x - i * 12 - 12, height(l.bundle, l.strand, l.x - i * 12 - 12, time));
 					ctx!.stroke();
 				}
-				ctx!.fillStyle = rgba(c, lit * 0.2);
-				ctx!.beginPath();
-				ctx!.arc(l.x, y, 9, 0, 7);
-				ctx!.fill();
 				ctx!.fillStyle = rgba(c, lit);
 				ctx!.beginPath();
 				ctx!.arc(l.x, y, 3.6, 0, 7);
@@ -155,7 +149,7 @@
 				// A ring marks the moment a light reaches the other chain.
 				const ring = (time - l.crossed) / 1100;
 				if (ring >= 0 && ring < 1) {
-					ctx!.strokeStyle = rgba(SKY, 0.7 * (1 - ring));
+					ctx!.strokeStyle = rgba(DEEP, 0.6 * (1 - ring));
 					ctx!.lineWidth = 2;
 					ctx!.beginPath();
 					ctx!.arc(l.x, y, 6 + ring * 30, 0, 7);
@@ -216,7 +210,7 @@
 <canvas bind:this={canvas} aria-hidden="true"></canvas>
 
 <style>
-	/* Above the coloured bands, below everything in them (see .inner in app.css). */
+	/* Below everything in .inner (see .inner in app.css). */
 	canvas {
 		position: fixed;
 		inset: 0;

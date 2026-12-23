@@ -6,37 +6,37 @@
 		{
 			name: 'Ekko',
 			art: 'clipboard',
-			line: 'A clipboard that remembers.',
+			line: 'A clipboard with a memory.',
 			about:
-				'Ekko runs quietly in the background and keeps the text you copy, so you can bring back that link from this morning with one command. It’s written in Rust, for macOS and Linux.',
+				'Ekko operates in the background and keeps the text that you copy. One command gets an earlier copy back. I write it in Rust, for macOS and Linux.',
 			url: 'https://ekko-website.chxta.workers.dev',
 			steps: [
-				{ what: 'History on one computer', when: 'Works today', state: 'done' },
-				{ what: 'Sync between your computers', when: 'Building now', state: 'now' },
+				{ what: 'History on one computer', when: 'Available now', state: 'done' },
+				{ what: 'Synchronization between computers', when: 'In progress', state: 'now' },
 				{ what: 'End-to-end encryption', when: 'Planned', state: 'later' },
-				{ what: 'iPhone and Android', when: 'Planned', state: 'later' }
+				{ what: 'iPhone and Android apps', when: 'Planned', state: 'later' }
 			]
 		},
 		{
 			name: 'Pass d’Aux',
 			art: 'aux',
-			line: 'Pass the aux. Keep your phone.',
+			line: 'One music queue for all the guests.',
 			about:
-				'A shared music queue for parties. Guests scan a code, add songs from their own phones and see them on the TV. It began as a Human-Computer Interaction project at Georgia Tech with Onyeka and Chisom.',
+				'Guests at a party scan a code and add songs from their own phones. The TV shows the queue. The project started in a Human-Computer Interaction course at Georgia Tech, with Onyeka and Chisom.',
 			url: 'https://passdaux-website.chxta.workers.dev',
 			steps: [
-				{ what: 'Research and prototype', when: 'Done', state: 'done' },
-				{ what: 'Spotify playback', when: 'Up next', state: 'now' },
-				{ what: 'Live parties with a TV', when: 'Planned', state: 'later' },
-				{ what: 'Voting for bigger crowds', when: 'Planned', state: 'later' }
+				{ what: 'Research and prototype', when: 'Complete', state: 'done' },
+				{ what: 'Spotify playback', when: 'Next', state: 'now' },
+				{ what: 'Parties with a TV', when: 'Planned', state: 'later' },
+				{ what: 'Votes for larger groups', when: 'Planned', state: 'later' }
 			]
 		}
 	];
 	/** Three phones plugged into one speaker. */
 	const guests = [
-		{ x: 38, y: 196, color: 'var(--coral)', cable: 'M38 196C30 130 50 92 84 92' },
-		{ x: 124, y: 206, color: 'var(--sage-400)', cable: 'M124 206V186' },
-		{ x: 210, y: 200, color: 'var(--amber-200)', cable: 'M210 200V186' }
+		{ x: 38, y: 196, color: 'var(--amber-200)', cable: 'M38 196C30 130 50 92 84 92' },
+		{ x: 124, y: 206, color: 'var(--sage-300)', cable: 'M124 206V186' },
+		{ x: 210, y: 200, color: '#fff', cable: 'M210 200V186' }
 	];
 	/** A clipboard's outline, drawn around 0,0. */
 	const CLIP =
@@ -45,16 +45,18 @@
 
 {#snippet clipboard()}
 	<svg viewBox="-132 -142 264 284" aria-hidden="true">
-		{#each [2.15, 1.75, 1.36] as size, i (size)}
+		{#each [2.1, 1.72, 1.36] as size, i (size)}
 			<g class="echo" style:--late="{(2 - i) * 0.28}s">
 				<path
 					d={CLIP}
 					transform="scale({size})"
-					fill="var(--{['white', 'coral-200', 'coral'][i]})"
+					fill="none"
+					stroke="var(--{['sage-300', 'sage-400', 'sage-500'][i]})"
+					stroke-width={4 / size}
 				/>
 			</g>
 		{/each}
-		<path d={CLIP} fill="var(--ink)" />
+		<path d={CLIP} fill="var(--deep)" />
 		<path d="M-46-32h92v80h-92z" fill="#fff" />
 		<path d="M-18-52h36" stroke="var(--sage-400)" stroke-width="6" stroke-linecap="round" />
 		<path
@@ -68,30 +70,28 @@
 
 {#snippet speaker()}
 	<svg viewBox="0 0 264 284" aria-hidden="true">
-		<rect x="84" y="8" width="160" height="178" rx="16" fill="var(--ink)" />
-		<circle cx="164" cy="48" r="19" fill="var(--slate)" />
+		<rect x="84" y="8" width="160" height="178" fill="#fff" stroke="var(--deep)" stroke-width="6" />
+		<circle cx="164" cy="48" r="17" fill="none" stroke="var(--deep)" stroke-width="5" />
 		<g class="cone">
-			<circle cx="164" cy="122" r="50" fill="var(--slate)" />
+			<circle cx="164" cy="122" r="48" fill="none" stroke="var(--deep)" stroke-width="5" />
 			<circle cx="164" cy="122" r="19" fill="var(--coral)" />
 		</g>
 		{#each guests as g (g.x)}
-			<path d={g.cable} fill="none" stroke="var(--ink)" stroke-width="13" stroke-linecap="round" />
-			<path d={g.cable} fill="none" stroke={g.color} stroke-width="7" stroke-linecap="round" />
+			<path d={g.cable} fill="none" stroke="var(--deep)" stroke-width="5" />
 			<rect
 				x={g.x - 25}
 				y={g.y}
 				width="50"
 				height="74"
-				rx="9"
 				fill={g.color}
-				stroke="var(--ink)"
-				stroke-width="7"
+				stroke="var(--deep)"
+				stroke-width="5"
 			/>
 		{/each}
 	</svg>
 {/snippet}
 
-<h2>Currently building</h2>
+<h2>Current projects</h2>
 {#each building as b (b.name)}
 	<article>
 		<div class="top">
@@ -114,22 +114,18 @@
 {/each}
 
 <style>
-	h2 {
-		font-size: 30px;
-	}
 	article {
 		display: grid;
 		gap: 22px 40px;
-		padding: 22px;
-		border-radius: 12px;
-		background: color-mix(in srgb, var(--white) 78%, transparent);
+		padding: 20px 0 0;
+		border-top: 1.5px solid var(--deep);
 	}
 	article + article {
-		margin-top: 20px;
+		margin-top: 40px;
 	}
 	.top {
 		display: grid;
-		grid-template-columns: 112px minmax(0, 1fr);
+		grid-template-columns: 92px minmax(0, 1fr);
 		gap: 16px;
 		align-items: center;
 	}

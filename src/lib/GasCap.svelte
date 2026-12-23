@@ -14,21 +14,21 @@
 		});
 	});
 	const SAYS = {
-		fine: 'Fits in a block',
-		big: 'Allowed, but no block could hold it',
-		stopped: 'Stopped by the cap',
-		never: 'Not tried'
+		fine: 'Less than the block limit',
+		big: 'The check allows it, but it is more than the block limit',
+		stopped: 'The check stops it',
+		never: 'No try'
 	};
 	const slipped = $derived(tries.some((t) => t.state === 'big'));
 </script>
 
 <div class="tool">
-	<div class="caps" role="group" aria-label="Which cap?">
+	<div class="caps" role="group" aria-label="Select a maximum">
 		<button class="btn alt" aria-pressed={cap === 30} onclick={() => (cap = 30)}
-			>My cap, 30 million</button
+			>My maximum: 30 million</button
 		>
 		<button class="btn alt" aria-pressed={cap === 5} onclick={() => (cap = 5)}
-			>After review, 5 million</button
+			>After the review: 5 million</button
 		>
 	</div>
 	<label>
@@ -44,18 +44,17 @@
 			</li>
 		{/each}
 	</ol>
-	<p class="key">The dark line is a whole block, {BLOCK} million gas.</p>
+	<p class="key">The dark line shows the block limit, {BLOCK} million gas.</p>
 	<p class="sum" aria-live="polite">
 		{slipped
-			? 'The cap let through a transaction that could never be included.'
-			: 'Nothing impossible gets through.'}
+			? 'The check allowed a transaction that no block can include.'
+			: 'The check stops all transactions that are too large.'}
 	</p>
 </div>
 
 <style>
 	.tool {
 		background: var(--stone-100);
-		border-radius: 12px;
 		padding: clamp(16px, 2.6vw, 26px);
 		margin: 1.4em 0;
 	}
@@ -98,7 +97,6 @@
 		position: relative;
 		height: 22px;
 		background: var(--white);
-		border-radius: 4px;
 	}
 	.track::after {
 		content: '';
@@ -112,7 +110,6 @@
 	.track i {
 		display: block;
 		height: 100%;
-		border-radius: 4px;
 		background: var(--sage-500);
 	}
 	.big i {

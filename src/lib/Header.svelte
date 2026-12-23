@@ -6,17 +6,17 @@
 
 	const links = [
 		['/#games', 'Projects'],
-		['/#building', 'Building now'],
-		['/#facts', 'What I can do'],
+		['/#building', 'Current projects'],
+		['/#facts', 'Skills'],
 		['/work', 'Evidence'],
-		['/writing', 'Stories'],
+		['/writing', 'Reports'],
 		['/cv', 'CV'],
 		['#contact', 'Contact']
 	];
 	const home = $derived(page.url.pathname === '/');
 	let open = $state(false);
 	let section = $state('');
-	/** Projects and Building now sit side by side, so they're marked together. */
+	/** Projects and Current projects sit side by side, so they're marked together. */
 	let beside = $state(false);
 	let bar: HTMLElement;
 	let button: HTMLButtonElement;
@@ -70,7 +70,7 @@
 <header bind:this={bar}>
 	<a class="name" href="/" aria-label="Home">
 		<Logo />
-		{#if !home}<span>{site.name}</span>{/if}
+		<span>{site.name}</span>
 	</a>
 	<button
 		bind:this={button}
@@ -147,7 +147,6 @@
 		min-height: 44px;
 		padding: 0 14px;
 		border: 2px solid var(--ink);
-		border-radius: 8px;
 		background: var(--white);
 		font-weight: 600;
 	}

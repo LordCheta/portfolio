@@ -3,6 +3,7 @@
 	import '../app.css';
 	import Icon from '$lib/Icon.svelte';
 	import Field from '$lib/Field.svelte';
+	import Tide from '$lib/Tide.svelte';
 	import Header from '$lib/Header.svelte';
 	import { onMount } from 'svelte';
 	import { onNavigate } from '$app/navigation';
@@ -34,7 +35,7 @@
 			await navigator.clipboard.writeText(site.email);
 			copied = 'Copied';
 		} catch {
-			copied = 'Couldn’t copy';
+			copied = 'Not copied';
 		}
 		setTimeout(() => (copied = ''), 2500);
 	}
@@ -46,17 +47,18 @@
 
 <main id="main">{@render children()}</main>
 
-<div class="dusk"></div>
+<Tide up />
 <footer id="contact" class="band">
 	<div class="inner">
-		<h2>Say hello</h2>
-		<p>I’m open to remote and hybrid roles.</p>
+		<h2>Contact</h2>
+		<p>I am available for remote and hybrid roles.</p>
 		<p class="address">{site.email}</p>
 		<div class="row">
-			<a class="btn alt" href="mailto:{site.email}"><Icon name="mail" /> Email me</a>
-			<button class="btn clear" onclick={copy} aria-live="polite">{copied || 'Copy address'}</button
+			<a class="btn alt" href="mailto:{site.email}"><Icon name="mail" /> Send an email</a>
+			<button class="btn clear" onclick={copy} aria-live="polite"
+				>{copied || 'Copy the address'}</button
 			>
-			<a class="btn clear" href="/cv"><Icon name="document" /> Read my CV</a>
+			<a class="btn clear" href="/cv"><Icon name="document" /> Read the CV</a>
 		</div>
 		<p class="row contact">
 			<a href={site.github}><Icon name="github" /> GitHub</a>
@@ -78,7 +80,8 @@
 		top: 8px;
 	}
 	footer {
-		background: var(--sage-900);
+		background: var(--deep);
+		padding-top: 28px;
 		color: var(--white);
 	}
 	footer .contact {

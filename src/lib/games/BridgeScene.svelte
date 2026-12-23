@@ -15,204 +15,172 @@
 	};
 	let {
 		scene,
+		idle = false,
 		masked = false,
 		asleep = [false, false, false],
 		alarm = -1
-	}: { scene: Scene; masked?: boolean; asleep?: boolean[]; alarm?: number } = $props();
+	}: {
+		scene: Scene;
+		/** Nothing is being explained, so proofs go back and forth. */
+		idle?: boolean;
+		masked?: boolean;
+		asleep?: boolean[];
+		alarm?: number;
+	} = $props();
 
-	const cable = (t: number) => ({
-		x: 500 + 600 * t,
-		y: 40 * (1 - t) ** 2 + 1000 * t * (1 - t) + 40 * t * t
+	// Drawn to work: a parabolic main cable, slightly slack side spans,
+	// even panels. The figures are silhouettes, as on an architect's elevation.
+	const [LEFT, RIGHT, TOP, DECK] = [500, 1100, 40, 400];
+	const main = (t: number) => ({
+		x: LEFT + 600 * t,
+		y: TOP * (1 - t) ** 2 + 1000 * t * (1 - t) + TOP * t * t
 	});
-	const COIN = { user: [684, 366], vault: [578, 362], thief: [840, 366], operator: [905, 366] };
+	/** Distance from a tower, 0 to 420, to cable height. */
+	const side = (d: number) => TOP + (d / 420) * 358 + (d / 420) * (1 - d / 420) * 90;
+	const hangers = Array.from({ length: 15 }, (_, i) => main((i + 1) / 16));
+	const outer = Array.from({ length: 10 }, (_, i) => (i + 1) * 38);
+	const truss = Array.from({ length: 112 }, (_, i) => `M${-1420 + i * 40} 400l40 20m0-20l-40 20`);
+	const curve = Array.from({ length: 22 }, (_, i) => i * 20);
+	const line = (way: 1 | -1) =>
+		curve
+			.map((d, i) => `${i ? 'L' : 'M'}${(way < 0 ? LEFT : RIGHT) + way * d} ${side(d)}`)
+			.join('');
+	const braces = [0, 1, 2, 3, 4].map((i) => 52 + i * 68);
+
+	const COIN = { user: [684, 346], vault: [578, 348], thief: [840, 346], operator: [905, 346] };
 	const OPERATORS = [745, 875, 940];
-	const hangers = Array.from({ length: 13 }, (_, i) => (i + 1) / 14);
 
 	const trip = new Tween(0, { duration: 1700, easing: cubicInOut });
 	$effect(() => {
-		if (scene.proof === 'none') return;
 		const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+		if (scene.proof === 'none') {
+			if (!idle) return;
+			if (calm) return void trip.set(0.5, { duration: 0 });
+			let on = true;
+			(async () => {
+				await trip.set(0, { duration: 0 });
+				for (let to = 1; on; to = 1 - to) await trip.set(to, { duration: 7000, delay: 500 });
+			})();
+			return () => (on = false);
+		}
 		const [from, to] = scene.proof === 'right' ? [0, 1] : [1, 0];
 		trip.set(from, { duration: 0 });
 		trip.set(calm ? 0.5 : to, { duration: calm ? 0 : 1700, delay: calm ? 0 : 200 });
 	});
-	const proofAt = $derived(cable(trip.current));
+	const proofAt = $derived(main(trip.current));
 	const [coinX, coinY] = $derived(COIN[scene.coin]);
 </script>
 
-<svg viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-	<defs>
-		<linearGradient id="tower" x1="0" x2="1">
-			<stop offset="0" stop-color="#3b3a38" />
-			<stop offset="1" stop-color="#1f1e1c" />
-		</linearGradient>
-		<linearGradient id="peak" x1="0" y1="0" x2="0" y2="1">
-			<stop offset="0" stop-color="#aec5ab" />
-			<stop offset="1" stop-color="#cbdfc6" />
-		</linearGradient>
-	</defs>
-	<circle class="sun" cx="800" cy="196" r="118" fill="var(--coral)" />
-	<path
-		d="M0 320 L120 250 210 284 330 190 440 262 560 226 690 312 820 270 940 316 1090 240 1180 280 1300 196 1400 264 1490 236 1600 296 V420 H0Z"
-		fill="url(#peak)"
-	/>
-	<path
-		class="tide"
-		d="M-200 352 Q-100 326 0 346 T200 346 T400 346 T600 346 T800 346 T1000 346 T1200 346 T1400 346 T1600 346 T1800 346 V420 H-200Z"
-		fill="var(--sage-400)"
-	/>
+{#snippet person()}
+	<circle cy="-73" r="8.5" />
+	<path d="M-11 -60Q0 -66 11 -60L13 -28H8L6 0H1L0 -24L-1 0H-6L-8 -28H-13Z" />
+{/snippet}
 
-	<!-- The two chains. Rootstock makes blocks much faster than Bitcoin. -->
-	<g transform="translate(0 366)">
-		<g class="chain btc">
-			{#each { length: 9 } as _, i (i)}
-				<path d="M{434 - i * 66} 27h-14" stroke="var(--ink)" stroke-width="7" />
-				<rect
-					x={368 - i * 66}
-					width="52"
-					height="54"
-					rx="6"
-					fill="var(--amber-200)"
-					stroke="var(--ink)"
-					stroke-width="5"
-				/>
-				<path
-					d="M{382 - i * 66} 19h24M{382 - i * 66} 34h15"
-					stroke="var(--amber-700)"
-					stroke-width="5"
-				/>
-			{/each}
-		</g>
-		<g class="chain rsk">
-			{#each { length: 9 } as _, i (i)}
-				<path d="M{1166 + i * 66} 27h14" stroke="var(--ink)" stroke-width="7" />
-				<rect
-					x={1180 + i * 66}
-					width="52"
-					height="54"
-					rx="6"
-					fill="var(--sky-200)"
-					stroke="var(--ink)"
-					stroke-width="5"
-				/>
-				<path
-					d="M{1194 + i * 66} 19h24M{1194 + i * 66} 34h15"
-					stroke="var(--sky-700)"
-					stroke-width="5"
-				/>
-			{/each}
-		</g>
-	</g>
-
-	<g fill="none" stroke="var(--ink)">
-		<path d="M-60 330 Q300 260 500 40 Q800 500 1100 40 Q1300 260 1660 330" stroke-width="9" />
-		{#each hangers as t (t)}
-			{@const p = cable(t)}
-			<path d="M{p.x} {p.y}V420" stroke-width="3" opacity="0.55" />
+<!-- The view fits the towers on a phone; wider screens see more of the drawing at each side. -->
+<svg viewBox="440 0 720 530" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+	<g class="line">
+		<path d={truss.join('')} stroke-width="1" />
+		{#each hangers as p (p.x)}<path d="M{p.x} {p.y}V{DECK}" stroke-width="1" />{/each}
+		{#each outer as d (d)}<path
+				d="M{LEFT - d} {side(d)}V{DECK}M{RIGHT + d} {side(d)}V{DECK}"
+				stroke-width="1"
+			/>{/each}
+		<path d="M-1500 400H3100M-1500 420H3100" stroke-width="3" />
+		<path d="{line(-1)}{line(1)}M500 40Q800 500 1100 40" stroke-width="4.5" />
+		{#each [LEFT, RIGHT] as x (x)}
+			<path d="M{x - 14} 26V500M{x + 14} 26V500" stroke-width="5" />
+			<path d="M{x - 20} 25H{x + 20}" stroke-width="8" />
+			{#each braces as y (y)}<path
+					d="M{x - 14} {y}l28 60m0-60l-28 60m0 4h28"
+					stroke-width="1.8"
+				/>{/each}
 		{/each}
 	</g>
-	{#each [500, 1100] as x (x)}
-		<g transform="translate({x} 0)">
-			<path d="M-34 420 L-24 22 H-4 L-6 420Z M34 420 L24 22 H4 L6 420Z" fill="url(#tower)" />
-			<path d="M-28 22H28V44H-28Z M-28 130H28V148H-28Z M-31 262H31V282H-31Z" fill="var(--ink)" />
-			<circle cy="12" r="8" fill="var(--amber)" />
-		</g>
-	{/each}
-	<g font-size="27" font-weight="800" text-anchor="middle">
-		<path d="M528 252h122v42H528z" fill="var(--amber-200)" stroke="var(--ink)" stroke-width="4" />
-		<text x="589" y="283" fill="var(--ink)">Bitcoin</text>
-		<path d="M930 252h142v42H930z" fill="var(--sky-200)" stroke="var(--ink)" stroke-width="4" />
-		<text x="1001" y="283" fill="var(--ink)">Rootstock</text>
+	<g fill="var(--deep)">
+		{#each [LEFT, RIGHT] as x (x)}<path d="M{x - 40} 470h80v40h-80z" />{/each}
+		<path d="M-1500 492H3100V534H-1500Z" />
+		<path d="M66 392h28v36h-28zM1506 392h28v36h-28z" />
 	</g>
+
+	<!-- The two chains. Rootstock makes blocks much faster than Bitcoin. -->
+	<g class="line wide" stroke-width="2.5">
+		<g class="btc">
+			{#each { length: 14 } as _, i (i)}<path d="M{150 - i * 58} 436h38v38h-38zm0 19h-20" />{/each}
+		</g>
+		<g class="rsk">
+			{#each { length: 14 } as _, i (i)}<path d="M{1452 + i * 58} 436h38v38h-38zm38 19h20" />{/each}
+		</g>
+	</g>
+	<g class="text wide">
+		<text x="450" y="452" text-anchor="end">Bitcoin</text>
+		<text x="450" y="476" text-anchor="end" class="small">The coins stay locked here</text>
+		<text x="1150" y="452">Rootstock</text>
+		<text x="1150" y="476" class="small">Users spend the same value here</text>
+	</g>
+	<g class="text narrow">
+		<text x="526" y="452">Bitcoin</text>
+		<text x="1074" y="452" text-anchor="end">Rootstock</text>
+	</g>
+	<text class="text centre" x="800" y="452" text-anchor="middle">Only proofs move across</text>
 
 	<!-- the vault, on the Bitcoin side -->
-	<path d="M532 312h92v108h-92z" fill="var(--sage-600)" stroke="var(--ink)" stroke-width="6" />
-	<path d="M578 315h43v102h-43z" fill="var(--sage-800)" />
-	<circle cx="578" cy="362" r="33" fill="var(--ink)" />
-	<path d="M544 402h68" stroke="var(--sky-200)" stroke-width="5" stroke-linecap="round" />
+	<g class="line" stroke-width="4">
+		<path d="M530 298h96v100h-96z" fill="#fff" />
+		<circle cx="578" cy="348" r="34" stroke-width="2.5" />
+		<path d="M578 314v-10M578 382v10M544 348h-10M612 348h10" stroke-width="2.5" />
+	</g>
 
-	{#snippet person(coat: string, shade: string, skin: string)}
-		<path d="M-17 0V-46Q-17 -68 0 -68Q17 -68 17 -46V0Z" fill={coat} />
-		<path d="M4 0V-67Q17 -64 17 -46V0Z" fill={shade} />
-		<circle cy="-84" r="15" fill={skin} />
-	{/snippet}
-
-	<!-- the user -->
-	<g class="move" style:transform="translate({scene.user === 'left' ? 656 : 1010}px, 420px)">
-		{@render person('#ffffff', 'var(--stone-200)', '#a5673f')}
-		<path d="M-16 -80Q-18 -104 0 -104Q18 -104 16 -80Q8 -92 0 -92Q-8 -92 -16 -80Z" fill="#5a2a14" />
+	<g
+		class="move user"
+		style:transform="translate({scene.user === 'left' ? 656 : 1010}px, {DECK - 2}px)"
+	>
+		{@render person()}
+		<text class="text small" y="-94" text-anchor="middle">user</text>
 		<g class={['fade', { on: scene.rbtc }]}>
-			<circle cx="30" cy="-52" r="21" fill="var(--sky-200)" stroke="var(--ink)" stroke-width="5" />
-			<text x="30" y="-43" text-anchor="middle" font-size="25" font-weight="800" fill="var(--ink)"
-				>₿</text
-			>
+			<circle cx="32" cy="-44" r="17" fill="#fff" stroke="var(--deep)" stroke-width="3" />
+			<text class="text" x="32" y="-36" text-anchor="middle">₿</text>
 		</g>
 	</g>
 
-	<!-- the other operators, each with a lantern -->
+	<!-- the other operators, each with a lamp; a bribed one is hollow, with the lamp out -->
 	{#each OPERATORS as x, i (x)}
-		<g transform="translate({x} 420)">
-			{#if asleep[i]}
-				<g transform="rotate(-90) translate(16 -4)">
-					{@render person(
-						'var(--sage-300)',
-						'var(--sage-400)',
-						['#8a4b2a', '#e0a77d', '#5d3320'][i]
-					)}
-				</g>
-				<text x="-34" y="-46" font-size="26" font-weight="800" fill="var(--ink)">z z</text>
-			{:else}
-				{@render person('var(--sage-600)', 'var(--sage-700)', ['#8a4b2a', '#e0a77d', '#5d3320'][i])}
-				<path d="M-18 -88Q0 -112 18 -88Z" fill="var(--ink)" />
-				<g class={{ alarm: i === alarm }}>
-					<path d="M-26 -72V-56" stroke="var(--ink)" stroke-width="3" />
-					<rect
-						x="-34"
-						y="-56"
-						width="16"
-						height="22"
-						rx="4"
-						fill="var(--amber)"
-						stroke="var(--ink)"
-						stroke-width="3"
-					/>
-				</g>
-			{/if}
+		<g transform="translate({x} {DECK - 2})" class={['operator', { out: asleep[i] }]}>
+			{@render person()}
+			<path d="M-22 0V-62" stroke="var(--deep)" stroke-width="2.5" />
+			<circle class={['lamp', { alarm: i === alarm }]} cx="-22" cy="-69" r="8" />
 		</g>
 	{/each}
 
 	<!-- you -->
-	<g transform="translate(810 420)">
-		{@render person('var(--crimson)', 'var(--crimson-700)', '#74412a')}
-		{#if masked}<rect x="-16" y="-91" width="32" height="10" fill="var(--ink)" />{/if}
-		<path d="M-17 -92Q0 -116 17 -92Z" fill="var(--ink)" />
-		<text y="-119" text-anchor="middle" font-size="25" font-weight="800" fill="var(--ink)">you</text
-		>
+	<g transform="translate(810 {DECK - 2})" class="you">
+		{@render person()}
+		{#if masked}<path d="M-10 -77h20v6h-20z" fill="#fff" />{/if}
+		<text class="text" y="-92" text-anchor="middle">you</text>
 	</g>
 
 	<!-- the locked bitcoin, and an operator's own coin -->
 	<g
-		class={['move fade', { on: scene.fronted }]}
-		style:transform="translate({scene.fronted ? 686 : 905}px, 366px)"
+		class={['move fade coin', { on: scene.fronted }]}
+		style:transform="translate({scene.fronted ? 690 : 905}px, 352px)"
 	>
-		<circle r="21" fill="var(--amber)" stroke="var(--ink)" stroke-width="5" />
-		<text y="9" text-anchor="middle" font-size="25" font-weight="800" fill="var(--ink)">₿</text>
+		<circle r="18" />
+		<text class="text" y="8" text-anchor="middle">₿</text>
 	</g>
-	<g class="move" style:transform="translate({coinX}px, {coinY}px)">
-		<circle r="24" fill="var(--amber)" stroke="var(--ink)" stroke-width="5" />
-		<text y="10" text-anchor="middle" font-size="28" font-weight="800" fill="var(--ink)">₿</text>
+	<g class="move coin" style:transform="translate({coinX}px, {coinY}px)">
+		<circle r="22" />
+		<text class="text" y="9" text-anchor="middle">₿</text>
 	</g>
 
-	{#if scene.proof !== 'none'}
-		<g transform="translate({proofAt.x} {proofAt.y - 30})">
+	{#if scene.proof !== 'none' || idle}
+		<g transform="translate({proofAt.x} {proofAt.y - 4})">
 			<path
-				d="M-20 -26h30l12 12v40h-42z"
+				d="M-15 -40h20l10 10v30h-30z"
 				fill="#fff"
-				stroke="var(--ink)"
-				stroke-width="4"
+				stroke="var(--deep)"
+				stroke-width="3"
 				stroke-linejoin="round"
 			/>
-			<path d="M-10 4l8 9 15 -19" fill="none" stroke="var(--sage-600)" stroke-width="6" />
+			<path d="M-8 -17l6 7 11-14" fill="none" stroke="var(--deep)" stroke-width="3.5" />
 		</g>
 	{/if}
 </svg>
@@ -226,6 +194,73 @@
 		display: block;
 		pointer-events: none;
 		overflow: visible;
+	}
+	.line {
+		fill: none;
+		stroke: var(--deep);
+	}
+	.text {
+		font-size: 24px;
+		font-weight: 700;
+		fill: var(--ink);
+		stroke: none;
+	}
+	.small {
+		font-size: 19px;
+		font-weight: 500;
+	}
+	.narrow {
+		display: none;
+	}
+	@media (max-width: 900px) {
+		.wide,
+		.centre {
+			display: none;
+		}
+		.narrow {
+			display: inline;
+		}
+		.text.small {
+			font-size: 24px;
+		}
+	}
+	.operator {
+		fill: var(--deep);
+	}
+	.operator.out {
+		fill: #fff;
+		stroke: var(--deep);
+		stroke-width: 1.8;
+	}
+	.lamp {
+		fill: var(--amber-200);
+		stroke: var(--deep);
+		stroke-width: 2.5;
+	}
+	.out .lamp {
+		fill: #fff;
+	}
+	.alarm {
+		animation: flash 0.45s steps(2, jump-none) infinite alternate;
+	}
+	@keyframes flash {
+		from {
+			fill: #fff;
+		}
+		to {
+			fill: var(--coral);
+		}
+	}
+	.user {
+		fill: var(--sage-500);
+	}
+	.you {
+		fill: var(--coral);
+	}
+	.coin circle {
+		fill: var(--amber);
+		stroke: var(--ink);
+		stroke-width: 3;
 	}
 	.move {
 		transition:
@@ -241,23 +276,6 @@
 	.fade.on {
 		opacity: 1;
 	}
-	.sun {
-		animation: glow 7s ease-in-out infinite alternate;
-		transform-origin: 800px 196px;
-	}
-	@keyframes glow {
-		to {
-			transform: scale(1.05);
-		}
-	}
-	.tide {
-		animation: tide 14s linear infinite;
-	}
-	@keyframes tide {
-		to {
-			transform: translateX(200px);
-		}
-	}
 	/* Each chain slides along by one block, then repeats. */
 	.btc {
 		animation: btc 9s cubic-bezier(0.6, 0, 0.3, 1) infinite;
@@ -271,7 +289,7 @@
 			transform: none;
 		}
 		100% {
-			transform: translateX(-66px);
+			transform: translateX(-58px);
 		}
 	}
 	@keyframes rsk {
@@ -280,19 +298,7 @@
 			transform: none;
 		}
 		100% {
-			transform: translateX(66px);
-		}
-	}
-	.alarm {
-		animation: swing 0.5s ease-in-out infinite alternate;
-		transform-origin: -26px -72px;
-	}
-	@keyframes swing {
-		from {
-			transform: rotate(-22deg);
-		}
-		to {
-			transform: rotate(22deg);
+			transform: translateX(58px);
 		}
 	}
 </style>

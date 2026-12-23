@@ -48,9 +48,9 @@
 						<b>{h.name}</b>
 						<span>{h.fee}% fee, {h.minutes} min</span>
 						{#if p.needsCheck}<span class={{ no: !h.checked }}
-								>{h.checked ? 'Checks ID' : 'No ID check'}</span
+								>{h.checked ? 'ID check' : 'No ID check'}</span
 							>{/if}
-						{#if round === 2}<span>Up to ${h.limit}</span>{/if}
+						{#if round === 2}<span>Limit: ${h.limit}</span>{/if}
 					</label>
 				{/each}
 			</fieldset>
@@ -59,24 +59,24 @@
 	<div class="foot" aria-live="polite">
 		{#if sent && got}
 			{#if got.problems.length}
-				<p class="verdict">Sent back. {got.problems.join(' ')}</p>
+				<p class="verdict">The payment came back. {got.problems.join(' ')}</p>
 				<button class="btn" onclick={retry}><Icon name="again" /> Change the route</button>
 			{:else}
 				<p class="verdict">
 					{money(got.received)} arrived in {got.minutes} minutes.
 					{best.received - got.received < 0.005
-						? 'No route could do better.'
-						: `The best route delivers ${money(best.received)}.`}
+						? 'No other route gives more money.'
+						: `The best route gives ${money(best.received)}.`}
 				</p>
 				<button class="btn" onclick={next}>{round < 2 ? 'Next payment' : 'Play again'}</button>
 			{/if}
 		{:else}
 			<p>
 				{got
-					? `${got.minutes} minutes, ${money(got.received)} arrives.`
-					: 'Pick one partner for each leg.'}
+					? `This route takes ${got.minutes} minutes. ${money(got.received)} arrives.`
+					: 'Select one partner for each part of the route.'}
 			</p>
-			<button class="btn" disabled={!ready} onclick={send}>Send it</button>
+			<button class="btn" disabled={!ready} onclick={send}>Send the payment</button>
 		{/if}
 	</div>
 </div>
@@ -105,7 +105,6 @@
 		padding: 10px 14px;
 		margin-bottom: 8px;
 		border: 2px solid var(--sage-600);
-		border-radius: 8px;
 		cursor: pointer;
 		position: relative;
 		font-size: 16px;

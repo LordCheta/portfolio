@@ -40,12 +40,12 @@
 <div class="panel">
 	<div class="top">
 		<p class="verdict">
-			{shown}% served
-			{#if timer}<small>{Math.ceil((TICKS - t) / 2)} seconds left</small>{/if}
+			{shown}% of requests complete
+			{#if timer}<small>{Math.ceil((TICKS - t) / 2)} seconds remain</small>{/if}
 		</p>
 		<p>
-			Each copy handles {PER_REPLICA} requests at a time. Free one from a quiet service, then add it to
-			a busy one. <b>{spare} spare.</b>
+			Each copy can process {PER_REPLICA} requests at the same time. Remove a copy from a service with
+			low traffic. Then add it to a busy service. <b>{spare} copies are available.</b>
 		</p>
 	</div>
 	<div class="services">
@@ -59,10 +59,10 @@
 				</div>
 				<span class="state">
 					{load[i] > cap
-						? `Dropping ${load[i] - cap}`
+						? `${load[i] - cap} lost`
 						: timer && ahead[i] > load[i] + 6
-							? 'Rising'
-							: 'Fine'}
+							? 'Load increases'
+							: 'Normal'}
 				</span>
 				<div class="controls">
 					<button
@@ -85,15 +85,13 @@
 			{#if over}
 				<p class="verdict">
 					{rate >= 99.9
-						? 'You held it. That’s 99.9%.'
+						? 'You kept the services available. The result is 99.9% or more.'
 						: rate >= 97
-							? 'Close. Move copies when a service starts rising, not once it’s dropping.'
-							: 'Rough shift. Watch for “Rising” and get there first.'}
+							? 'The result is almost 99.9%. Move the copies when the load starts to increase. Do not wait for lost requests.'
+							: 'Too many requests were lost. Look for “Load increases” and add copies immediately.'}
 				</p>
 			{/if}
-			<button class="btn" onclick={begin}
-				>{over ? 'Take another shift' : 'Start the traffic'}</button
-			>
+			<button class="btn" onclick={begin}>{over ? 'Start again' : 'Start the traffic'}</button>
 		</div>
 	{/if}
 </div>
@@ -161,7 +159,6 @@
 	.controls button {
 		width: 48px;
 		height: 48px;
-		border-radius: 8px;
 		border: 2px solid var(--ink);
 		background: var(--white);
 		font-size: 24px;
