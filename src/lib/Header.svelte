@@ -9,7 +9,7 @@
 		['/#building', 'Building now'],
 		['/#facts', 'What I can do'],
 		['/work', 'Evidence'],
-		['/writing/a-runtime-inside-a-runtime', 'A bug story'],
+		['/writing', 'Stories'],
 		['/cv', 'CV'],
 		['#contact', 'Contact']
 	];
@@ -47,6 +47,7 @@
 
 	function current(href: string) {
 		if (href === page.url.pathname) return 'page';
+		if (href === '/writing' && page.url.pathname.startsWith('/writing/')) return 'true';
 		if (beside && section === 'games' && href === '/#building') return 'location';
 		return section && href.endsWith('#' + section) ? 'location' : undefined;
 	}
