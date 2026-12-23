@@ -1,4 +1,5 @@
 import { projects } from '$lib/projects';
+import { stories, storyPath } from '$lib/stories';
 import { site } from '$lib/site';
 
 export const prerender = true;
@@ -8,7 +9,8 @@ export function GET() {
 		'/',
 		'/work',
 		'/cv',
-		'/writing/a-runtime-inside-a-runtime',
+		'/writing',
+		...stories.map(storyPath),
 		...projects.map((p) => `/play/${p.slug}`)
 	];
 	const urls = paths.map((p) => `<url><loc>${site.url}${p}</loc></url>`).join('');

@@ -56,7 +56,7 @@ export const projects: Project[] = [
 			{
 				repo: 'rsksmart/union-bridge-client',
 				n: 214,
-				what: 'Reworked gas bumping for stuck transactions, with tests'
+				what: 'Reworked retries for transactions that run out of gas, with tests'
 			},
 			{
 				repo: 'rsksmart/union-bridge-client',
