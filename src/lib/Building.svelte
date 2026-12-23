@@ -25,29 +25,33 @@
 <h2>Currently building</h2>
 {#each building as b (b.name)}
 	<article>
-		<svg viewBox="-160 -140 320 280" aria-hidden="true">
-			{#each [2.15, 1.75, 1.36] as size, i (size)}
-				<g class="echo" style:--late="{(2 - i) * 0.28}s">
-					<path
-						d={CLIP}
-						transform="scale({size})"
-						fill="var(--{['white', 'coral-200', 'coral'][i]})"
-					/>
-				</g>
-			{/each}
-			<path d={CLIP} fill="var(--ink)" />
-			<path d="M-46-32h92v80h-92z" fill="#fff" />
-			<path d="M-18-52h36" stroke="var(--sage-400)" stroke-width="6" stroke-linecap="round" />
-			<path
-				d="M-32-14h64M-32 4h50M-32 22h38"
-				stroke="var(--ink)"
-				stroke-width="7"
-				stroke-linecap="round"
-			/>
-		</svg>
+		<div class="top">
+			<svg viewBox="-132 -142 264 284" aria-hidden="true">
+				{#each [2.15, 1.75, 1.36] as size, i (size)}
+					<g class="echo" style:--late="{(2 - i) * 0.28}s">
+						<path
+							d={CLIP}
+							transform="scale({size})"
+							fill="var(--{['white', 'coral-200', 'coral'][i]})"
+						/>
+					</g>
+				{/each}
+				<path d={CLIP} fill="var(--ink)" />
+				<path d="M-46-32h92v80h-92z" fill="#fff" />
+				<path d="M-18-52h36" stroke="var(--sage-400)" stroke-width="6" stroke-linecap="round" />
+				<path
+					d="M-32-14h64M-32 4h50M-32 22h38"
+					stroke="var(--ink)"
+					stroke-width="7"
+					stroke-linecap="round"
+				/>
+			</svg>
+			<div>
+				<h3>{b.name}</h3>
+				<p class="line">{b.line}</p>
+			</div>
+		</div>
 		<div>
-			<h3>{b.name}</h3>
-			<p class="line">{b.line}</p>
 			<p>{b.about}</p>
 			<a class="btn" href={b.url}>Visit {b.name} <Icon name="out" /></a>
 		</div>
@@ -60,28 +64,37 @@
 {/each}
 
 <style>
+	h2 {
+		font-size: 30px;
+	}
 	article {
 		display: grid;
-		grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr) minmax(0, 1fr);
-		gap: 28px 48px;
-		align-items: center;
-		margin-top: 8px;
+		gap: 22px 40px;
+		padding: 22px;
+		border-radius: 12px;
+		background: color-mix(in srgb, var(--white) 78%, transparent);
 	}
 	article + article {
-		margin-top: 56px;
+		margin-top: 20px;
+	}
+	.top {
+		display: grid;
+		grid-template-columns: 112px minmax(0, 1fr);
+		gap: 16px;
+		align-items: center;
 	}
 	svg {
 		width: 100%;
-		max-width: 340px;
+	}
+	.top :is(h3, p) {
+		margin: 0;
 	}
 	h3 {
-		font-size: 34px;
-		margin-bottom: 4px;
+		font-size: 30px;
 	}
 	.line {
-		font-size: 21px;
 		font-weight: 600;
-		margin-bottom: 10px;
+		line-height: 1.3;
 	}
 	/* Each copy echoes outwards, one outline after another. */
 	.echo {
@@ -156,23 +169,13 @@
 	.later b {
 		font-weight: 500;
 	}
-	@media (max-width: 960px) {
+	/* Under the projects' two-column layout but wider than a phone. */
+	@media (min-width: 680px) and (max-width: 1000px) {
 		article {
-			grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+			grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
 		}
 		ol {
-			grid-column: 2;
-		}
-	}
-	@media (max-width: 640px) {
-		article {
-			grid-template-columns: 1fr;
-		}
-		ol {
-			grid-column: 1;
-		}
-		svg {
-			max-width: 240px;
+			grid-area: 1 / 2 / span 2;
 		}
 	}
 </style>

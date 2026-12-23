@@ -22,30 +22,28 @@
 	</p>
 </Bridge>
 
-<section id="games">
-	<div class="band intro">
-		<div class="inner">
+<div class="band projects">
+	<div class="inner">
+		<!-- First in the page so phones show it before ten projects; on the right when there's room. -->
+		<section id="building"><Building /></section>
+		<section id="games">
 			<h2>Every project on my CV is a game</h2>
 			<p>Each one takes about a minute and teaches the real problem behind the work.</p>
-		</div>
+			<div class="tiles">
+				{#each rest as p (p.slug)}
+					<a href="/play/{p.slug}">
+						<div class="pic"><Pic slug={p.slug} whole /></div>
+						<div>
+							<h3>{p.game}</h3>
+							<p>{p.hook}</p>
+							<small>{p.project}</small>
+						</div>
+					</a>
+				{/each}
+			</div>
+		</section>
 	</div>
-	<div class="tiles">
-		{#each rest as p (p.slug)}
-			<a href="/play/{p.slug}">
-				<div class="pic"><Pic slug={p.slug} whole /></div>
-				<div class="text">
-					<h3>{p.game}</h3>
-					<p>{p.hook}</p>
-					<small>{p.project}</small>
-				</div>
-			</a>
-		{/each}
-	</div>
-</section>
-
-<section id="building" class="band wash">
-	<div class="inner"><Building /></div>
-</section>
+</div>
 
 <section id="facts" class="band">
 	<div class="inner">
@@ -67,24 +65,17 @@
 		max-width: 58ch;
 		margin: 0;
 	}
-	.intro {
-		padding-bottom: 32px;
-	}
-	.intro p {
-		margin: 0;
-	}
-	/* One wash of colour behind all the tiles: across the columns when there are
-	   five, down the page when there are fewer. It fades out above and below. */
-	.tiles {
+	/* One wash of colour behind everything: across the page when there's room for
+	   two columns, down it when there isn't. It fades out above and below. */
+	.projects {
 		--way: 90deg;
-		margin-top: -1px; /* no hairline between it and the intro */
-		/* Lines the tiles up with the text above; 22px is a tile's own padding. */
-		padding: 20px calc(max(5vw, 16px, (100% - 1240px) / 2) - 22px) 60px;
+		margin-top: -1px; /* no hairline between it and the section above */
+		padding-bottom: clamp(90px, 11vw, 160px);
 		background:
 			linear-gradient(
 				var(--paper),
-				transparent 150px,
-				transparent calc(100% - 170px),
+				transparent 190px,
+				transparent calc(100% - 200px),
 				var(--paper)
 			),
 			linear-gradient(
@@ -95,64 +86,77 @@
 				var(--tone-coral) 70%,
 				var(--tone-stone) 92%
 			);
+	}
+	.projects > .inner {
 		display: grid;
-		/* Ten tiles: these column counts all divide evenly. */
-		grid-template-columns: repeat(5, minmax(0, 1fr));
+		grid-template-columns: minmax(0, 1fr) 340px;
+		gap: 44px;
+		align-items: start;
 	}
-	@media (max-width: 1100px) {
-		.tiles {
+	#building {
+		grid-column: 2;
+	}
+	#games {
+		grid-column: 1;
+		grid-row: 1;
+	}
+	/* Ekko stays in view beside the projects, if the window is tall enough for all of it. */
+	@media (min-width: 1001px) and (min-height: 740px) {
+		#building {
+			position: sticky;
+			top: 84px;
+		}
+	}
+	@media (max-width: 1000px) {
+		.projects {
 			--way: 180deg;
-			grid-template-columns: 1fr 1fr;
+		}
+		.projects > .inner {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		#building,
+		#games {
+			grid-column: 1;
+			grid-row: auto;
 		}
 	}
-	@media (max-width: 560px) {
-		.tiles {
-			grid-template-columns: 1fr;
-		}
+	.tiles {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+		gap: 30px 32px;
+		margin-top: 32px;
 	}
 	.tiles a {
-		position: relative;
-		z-index: 1;
-		display: flex;
-		flex-direction: column;
+		display: grid;
+		grid-template-columns: clamp(96px, 30%, 128px) minmax(0, 1fr);
+		gap: 18px;
+		align-items: center;
 		text-decoration: none;
 	}
 	.pic {
-		margin: 24px 22px 0;
-		height: clamp(120px, 10vw, 150px);
+		height: 96px;
 	}
 	.pic :global(svg) {
 		transition: transform 0.25s;
-		transform-origin: 50% 100%;
 	}
 	a:hover .pic :global(svg),
 	a:focus-visible .pic :global(svg) {
 		transform: scale(1.06);
 	}
-	.tiles a:focus-visible {
-		outline-offset: -6px;
-		box-shadow: none;
+	.tiles h3 {
+		margin-bottom: 4px;
 	}
-	.text {
-		padding: 18px 22px 24px;
-		display: flex;
-		flex-direction: column;
-		flex: 1;
+	.tiles a:hover h3 {
+		text-decoration: underline;
+		text-decoration-thickness: 3px;
 	}
-	.text h3 {
-		font-size: 25px;
+	.tiles p {
 		margin-bottom: 6px;
-	}
-	.text p {
-		margin-bottom: 14px;
+		line-height: 1.45;
 	}
 	small {
 		font-size: 15px;
 		font-weight: 600;
-		margin-top: auto;
-	}
-	#building {
-		--tone: var(--coral-100);
 	}
 	.more {
 		margin: 36px 0 0;
